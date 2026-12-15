@@ -3,80 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vertical SaaS MCP Index — which tools work inside Claude & ChatGPT</title>
-<meta name="description" content="An open index of vertical and SMB SaaS products and whether they can be used from Claude, ChatGPT and other AI assistants via MCP: official server, community-only, or none. Updated December 2026.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0b0d12;--panel:#12151d;--line:#232836;--text:#e8eaf0;--muted:#9aa3b5;--accent:#7c9cff;--ok:#5eead4;--warn:#fbbf24;--none:#6b7280}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,sans-serif}
-a{color:var(--accent)}
-.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
-.logo{font-weight:700;font-size:18px;color:var(--text);text-decoration:none}.logo span{color:var(--accent)}
-h1{font-size:clamp(28px,4.5vw,44px);letter-spacing:-.02em;line-height:1.1;margin:28px 0 12px}
-.lead{color:var(--muted);max-width:720px;margin:0 0 24px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:0 0 24px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
-.stat b{display:block;font-size:26px}
-.stat span{color:var(--muted);font-size:13px}
-.controls{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
-input,select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}
-input{flex:1;min-width:200px}
-.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
-table{width:100%;border-collapse:collapse;min-width:640px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--muted);font-weight:600;font-size:13px;background:var(--panel);position:sticky;top:0}
-.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600}
-.OFFICIAL{background:rgba(94,234,212,.15);color:var(--ok)}
-.COMMUNITY{background:rgba(251,191,36,.15);color:var(--warn)}
-.NONE{background:rgba(107,114,128,.2);color:#cbd5e1}
-.cta{background:var(--panel);border:1px solid var(--accent);border-radius:14px;padding:20px;margin:28px 0}
-.cta h2{margin:0 0 6px;font-size:20px}
-.btn{display:inline-block;background:var(--accent);color:#0b0d12;font-weight:600;padding:10px 16px;border-radius:10px;text-decoration:none;margin-top:8px}
-footer{color:var(--muted);font-size:13px;padding:28px 0;border-top:1px solid var(--line);margin-top:28px}
-.muted{color:var(--muted)}
-</style>
+<title>MCP Index — which vertical SaaS tools work inside Claude & ChatGPT</title>
+<meta name="description" content="An open index of 160+ vertical and SMB SaaS products and whether they can be used from Claude, ChatGPT and other AI assistants via MCP: official server, community-only, or none.">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/brand.css">
 </head>
 <body>
-<div class="wrap">
-<nav><a class="logo" href="../">build<span>0</span></a><a href="../">MCP for SaaS →</a></nav>
-<h1>Which vertical SaaS tools work inside Claude & ChatGPT?</h1>
-<p class="lead">An open index of vertical and SMB software and whether customers can use it from AI assistants through MCP. <b>Official</b>: the vendor ships its own MCP server. <b>Community</b>: only unofficial servers exist, usually running with a customer's API key in someone else's code. <b>None</b>: no MCP server found. <span id="asof">December 2026</span>. <b>Method:</b> "Official" was verified against the vendor's own docs, blog or help center. "Community" means public GitHub repos matching the product were found automatically and may include false matches. "Public API" is a best-effort guess, not verified. Corrections are very welcome.</p>
-<div class="stats" id="stats"></div>
-<div class="controls">
-  <input id="q" type="search" placeholder="Search products…" aria-label="Search products">
-  <select id="cat" aria-label="Category"><option value="">All categories</option></select>
-  <select id="st" aria-label="Status"><option value="">All statuses</option><option>OFFICIAL</option><option>COMMUNITY</option><option>NONE</option></select>
-</div>
-<div class="tablewrap"><table>
-  <thead><tr><th>Product</th><th>Category</th><th>MCP status</th><th>Public API</th><th>Evidence</th></tr></thead>
-  <tbody id="rows"><tr><td colspan="5" class="muted">Loading…</td></tr></tbody>
-</table></div>
-<div class="cta">
-  <h2>Your product listed as "Community" or "None"?</h2>
-  <p class="muted" style="margin:0">We build, host and maintain official MCP servers and in-chat apps for SaaS companies, and send a free working prototype on your public API first.</p>
-  <a class="btn" href="../">See how it works</a>
-</div>
-<p class="muted">Spotted an error or shipped an MCP server? Email <a href="mailto:team@build0.ai?subject=MCP%20index%20correction">team@build0.ai</a> and we'll update the entry.</p>
-<footer>© 2026 Build0 · Data: <a href="data.csv">data.csv</a> (free to reuse with attribution)</footer>
-</div>
+<header class="header" id="hdr">
+  <div class="container">
+    <a class="logo" href="https://build0.ai" aria-label="Build0 home"><img src="../assets/logo.png" alt="Build0"></a>
+    <nav aria-label="Main">
+      <a class="link" href="../#how">MCP for SaaS</a>
+      <a class="link" href="../#audit">MCP audits</a>
+      <a class="btn btn-primary" href="../#start">Free prototype <span class="arr">→</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding-bottom:24px">
+  <div class="container" style="text-align:center">
+    <p class="eyebrow">Open index · <span id="asof">December 2026</span></p>
+    <h1 style="font-size:clamp(34px,5.2vw,56px)">Which vertical SaaS tools work inside Claude &amp; ChatGPT?</h1>
+    <p class="lead">160+ products across 18 categories, and whether customers can use them from AI assistants through MCP today.</p>
+  </div>
+</section>
+
+<section style="padding:0 0 88px">
+  <div class="container">
+    <div class="stats" id="stats"></div>
+    <div class="controls">
+      <input class="input search" id="q" type="search" placeholder="Search products…" aria-label="Search products">
+      <select class="input" id="cat" aria-label="Category"><option value="">All categories</option></select>
+      <select class="input" id="st" aria-label="Status"><option value="">All statuses</option><option value="OFFICIAL">Official</option><option value="COMMUNITY">Community only</option><option value="NONE">None</option></select>
+    </div>
+    <div class="tablewrap">
+      <table class="idx">
+        <thead><tr><th>Product</th><th>Category</th><th>MCP status</th><th>Evidence</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="4" class="muted">Loading…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="note"><strong style="color:var(--ink);font-weight:500">How we check.</strong> <span class="st OFFICIAL">Official</span> means the vendor ships its own MCP server, verified against the vendor's docs, blog or help center. <span class="st COMMUNITY">Community only</span> means public GitHub projects for the product exist, found automatically, so there may be false matches. <span class="st NONE">None</span> means we found neither. Spotted an error or just shipped? <a href="mailto:team@build0.ai?subject=MCP%20index%20correction" style="color:var(--accent)">Tell us</a> and we'll update it. Data: <a href="data.csv" style="color:var(--accent)">data.csv</a> (free to reuse with attribution).</div>
+
+    <div class="cta-band" style="margin-top:56px">
+      <h2>Listed as "Community only" or "None"?</h2>
+      <p class="lead">We build, host and test official MCP servers and in-chat apps, starting with a free working prototype on your public API.</p>
+      <a class="btn btn-primary btn-lg" href="../">See how it works <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <a class="logo" href="https://build0.ai"><img src="../assets/logo.png" alt="Build0" style="height:20px"></a>
+    <span>© 2026 Build0 · <a href="../">MCP for SaaS</a> · <a href="mailto:team@build0.ai">team@build0.ai</a></span>
+  </div>
+</footer>
 <script>
+addEventListener('scroll',()=>document.getElementById('hdr').classList.toggle('scrolled',scrollY>8),{passive:true});
 function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!='\r')f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows}
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LABEL={OFFICIAL:'Official',COMMUNITY:'Community only',NONE:'None'};
 let data=[];
 fetch('data.csv').then(r=>r.text()).then(t=>{const [h,...rs]=parseCSV(t.trim());data=rs.filter(r=>r.length>=h.length-1).map(r=>Object.fromEntries(h.map((k,i)=>[k.trim(),(r[i]||'').trim()])));
  data.forEach(d=>d.mcp_status=(d.mcp_status||'').toUpperCase());
  const cats=[...new Set(data.map(d=>d.category))].sort();document.getElementById('cat').innerHTML+=cats.map(c=>`<option>${esc(c)}</option>`).join('');
  const n=s=>data.filter(d=>d.mcp_status==s).length;
- document.getElementById('stats').innerHTML=[['Products',data.length],['Official',n('OFFICIAL')],['Community only',n('COMMUNITY')],['None',n('NONE')]].map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
- const dates=data.map(d=>d.checked_date).filter(Boolean).sort();if(dates.length)document.getElementById('asof').textContent='as of '+dates.at(-1);
+ document.getElementById('stats').innerHTML=[['Products tracked',data.length],['Official server',n('OFFICIAL')],['Community only',n('COMMUNITY')],['No MCP yet',n('NONE')]].map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
+ const dates=data.map(d=>d.checked_date).filter(Boolean).sort();if(dates.length)document.getElementById('asof').textContent='Updated '+dates.at(-1);
  render()});
 function render(){const q=document.getElementById('q').value.toLowerCase(),c=document.getElementById('cat').value,s=document.getElementById('st').value;
  const rows=data.filter(d=>(!q||d.product.toLowerCase().includes(q))&&(!c||d.category==c)&&(!s||d.mcp_status==s)).sort((a,b)=>a.category.localeCompare(b.category)||a.product.localeCompare(b.product));
- document.getElementById('rows').innerHTML=rows.map(d=>{const ev=d.mcp_status=='COMMUNITY'?(d.top_community_repo&&d.top_community_repo.startsWith('http')?`<a href="${esc(d.top_community_repo)}" rel="nofollow">${esc(d.community_repo_count)} community repo(s)</a>`:esc(d.community_repo_count)+' community repo(s)'):(d.evidence_url&&d.evidence_url.startsWith('http')?`<a href="${esc(d.evidence_url)}" rel="nofollow">source</a>`:esc(d.evidence_url));
-  return `<tr><td>${d.url&&d.url.startsWith('http')?`<a href="${esc(d.url)}" rel="nofollow">${esc(d.product)}</a>`:esc(d.product)}</td><td>${esc(d.category)}</td><td><span class="badge ${esc(d.mcp_status)}">${esc(d.mcp_status)}</span></td><td>${esc(d.public_api)}</td><td>${ev}</td></tr>`}).join('')||'<tr><td colspan="5" class="muted">No matches.</td></tr>'}
+ document.getElementById('rows').innerHTML=rows.map(d=>{const ev=d.mcp_status=='COMMUNITY'?(d.top_community_repo&&d.top_community_repo.startsWith('http')?`<a href="${esc(d.top_community_repo)}" rel="nofollow">${esc(d.community_repo_count)} GitHub project(s)</a>`:esc(d.community_repo_count)+' GitHub project(s)'):(d.evidence_url&&d.evidence_url.startsWith('http')?`<a href="${esc(d.evidence_url)}" rel="nofollow">Vendor source</a>`:'<span class="muted">—</span>');
+  return `<tr><td>${d.url&&d.url.startsWith('http')?`<a href="${esc(d.url)}" rel="nofollow">${esc(d.product)}</a>`:esc(d.product)}</td><td class="muted">${esc(d.category)}</td><td><span class="st ${esc(d.mcp_status)}">${LABEL[d.mcp_status]||esc(d.mcp_status)}</span></td><td class="src">${ev}</td></tr>`}).join('')||'<tr><td colspan="4" class="muted">No matches.</td></tr>'}
 ['q','cat','st'].forEach(id=>document.getElementById(id).addEventListener('input',render));
 </script>
 </body>
