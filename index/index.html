@@ -67,10 +67,11 @@ addEventListener('scroll',()=>document.getElementById('hdr').classList.toggle('s
 function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!='\r')f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows}
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LABEL={OFFICIAL:'Official',COMMUNITY:'Community only',NONE:'None'};
+const ACR=new Set(['saas','smb','hr','ats','crm','lms','pms','erp','pos']);const prettyCat=c=>String(c||'').split('/').map(w=>w.trim()).filter(Boolean).map(w=>w.split(' ').map(t=>ACR.has(t.toLowerCase())?t.toUpperCase():(t.toLowerCase()==='mgmt'?'management':t)).join(' ').replace(/^./,x=>x.toUpperCase())).join(' & ');
 let data=[];
 fetch('data.csv').then(r=>r.text()).then(t=>{const [h,...rs]=parseCSV(t.trim());data=rs.filter(r=>r.length>=h.length-1).map(r=>Object.fromEntries(h.map((k,i)=>[k.trim(),(r[i]||'').trim()])));
  data.forEach(d=>d.mcp_status=(d.mcp_status||'').toUpperCase());
- const cats=[...new Set(data.map(d=>d.category))].sort();document.getElementById('cat').innerHTML+=cats.map(c=>`<option>${esc(c)}</option>`).join('');
+ const cats=[...new Set(data.map(d=>d.category))].sort();document.getElementById('cat').innerHTML+=cats.map(c=>`<option value="${esc(c)}">${esc(prettyCat(c))}</option>`).join('');
  const n=s=>data.filter(d=>d.mcp_status==s).length;
  document.getElementById('stats').innerHTML=[['Products tracked',data.length],['Official server',n('OFFICIAL')],['Community only',n('COMMUNITY')],['No MCP yet',n('NONE')]].map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
  const dates=data.map(d=>d.checked_date).filter(Boolean).sort();if(dates.length)document.getElementById('asof').textContent='Updated '+dates.at(-1);
@@ -78,7 +79,7 @@ fetch('data.csv').then(r=>r.text()).then(t=>{const [h,...rs]=parseCSV(t.trim());
 function render(){const q=document.getElementById('q').value.toLowerCase(),c=document.getElementById('cat').value,s=document.getElementById('st').value;
  const rows=data.filter(d=>(!q||d.product.toLowerCase().includes(q))&&(!c||d.category==c)&&(!s||d.mcp_status==s)).sort((a,b)=>a.category.localeCompare(b.category)||a.product.localeCompare(b.product));
  document.getElementById('rows').innerHTML=rows.map(d=>{const ev=d.mcp_status=='COMMUNITY'?(d.top_community_repo&&d.top_community_repo.startsWith('http')?`<a href="${esc(d.top_community_repo)}" rel="nofollow">${esc(d.community_repo_count)} GitHub project(s)</a>`:esc(d.community_repo_count)+' GitHub project(s)'):(d.evidence_url&&d.evidence_url.startsWith('http')?`<a href="${esc(d.evidence_url)}" rel="nofollow">Vendor source</a>`:'<span class="muted">—</span>');
-  return `<tr><td>${d.url&&d.url.startsWith('http')?`<a href="${esc(d.url)}" rel="nofollow">${esc(d.product)}</a>`:esc(d.product)}</td><td class="muted">${esc(d.category)}</td><td><span class="st ${esc(d.mcp_status)}">${LABEL[d.mcp_status]||esc(d.mcp_status)}</span></td><td class="src">${ev}</td></tr>`}).join('')||'<tr><td colspan="4" class="muted">No matches.</td></tr>'}
+  return `<tr><td>${d.url&&d.url.startsWith('http')?`<a href="${esc(d.url)}" rel="nofollow">${esc(d.product)}</a>`:esc(d.product)}</td><td class="muted">${esc(prettyCat(d.category))}</td><td><span class="st ${esc(d.mcp_status)}">${LABEL[d.mcp_status]||esc(d.mcp_status)}</span></td><td class="src">${ev}</td></tr>`}).join('')||'<tr><td colspan="4" class="muted">No matches.</td></tr>'}
 ['q','cat','st'].forEach(id=>document.getElementById(id).addEventListener('input',render));
 </script>
 </body>
