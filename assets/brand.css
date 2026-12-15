@@ -158,3 +158,10 @@ details p{color:var(--muted);margin:12px 0 0}
 .st.COMMUNITY{background:var(--warn-soft);color:var(--warn)}
 .st.NONE{background:var(--none-soft);color:var(--none)}
 .note{font-size:14px;color:var(--muted);background:var(--surface);border-radius:14px;padding:16px 18px;margin-top:20px}
+.toolcall{display:inline-block;max-width:100%;overflow-wrap:anywhere;line-height:1.5}
+.tag{white-space:nowrap}
+@media (max-width:560px){
+  .result .hide-sm{display:none}
+  .result th,.result td{padding:9px 10px}
+  .toolcall{font-size:11.5px}
+}
