@@ -51,7 +51,7 @@ footer{padding:40px 0;color:var(--muted);font-size:14px;border-top:1px solid var
 </head>
 <body>
 <div class="wrap">
-<nav><a class="logo" href="https://build0.ai">build<span>0</span></a><a class="btn ghost" href="#start">Get a free prototype</a></nav>
+<nav><a class="logo" href="https://build0.ai">build<span>0</span></a><span><a href="index/" style="margin-right:16px">MCP Index</a><a class="btn ghost" href="#start">Get a free prototype</a></span></nav>
 
 <header class="hero">
   <div class="eyebrow">MCP servers &amp; in-chat apps, done for you</div>
@@ -95,13 +95,24 @@ footer{padding:40px 0;color:var(--muted);font-size:14px;border-top:1px solid var
   </div>
 </section>
 
+<section id="audit">
+  <h2>Already shipped an MCP server? Get it audited.</h2>
+  <p class="sub">Most official MCP servers are built in-house, quickly. The common failure isn't the code: assistants pick the wrong tool, send the wrong arguments, or take real-world actions without confirming. We test yours the way your customers will use it.</p>
+  <div class="grid">
+    <div class="card"><h3>Tool-selection evals</h3><p>Realistic customer prompts run across Claude, ChatGPT and Cursor. Which tool gets chosen, how often it's the right one, and where arguments go wrong.</p></div>
+    <div class="card"><h3>Description &amp; schema review</h3><p>Naming, descriptions written for models (not marketing copy), parameter clarity, read-only/destructive annotations, confirmation guidance.</p></div>
+    <div class="card"><h3>Fix list you can ship</h3><p>Concrete rewrites ranked by impact, then re-tested. Optional ongoing evals on every release so regressions don't reach customers.</p></div>
+  </div>
+  <p style="margin-top:18px"><a class="btn" href="mailto:team@build0.ai?subject=MCP%20audit&amp;body=Product%3A%20%0AMCP%20server%20URL%20or%20docs%3A%20">Get a free audit</a></p>
+</section>
+
 <section id="pricing">
   <h2>Pricing</h2>
   <p class="sub">Fixed and transparent. You own your code either way.</p>
   <div class="grid">
     <div class="card"><h3>Prototype</h3><div class="price">Free</div><ul><li>Working MCP server on your public API</li><li>5–10 core tools</li><li>Yours to try in Claude</li></ul></div>
     <div class="card hl"><h3>Launch</h3><div class="price">$4,900 <small>one-time</small></div><ul><li>Production MCP server + OAuth</li><li>In-chat app UI</li><li>Cross-assistant testing</li><li>Directory submissions</li></ul></div>
-    <div class="card"><h3>Run</h3><div class="price">$490 <small>/ month</small></div><ul><li>Hosting, monitoring, on-call</li><li>Spec and client updates</li><li>Usage analytics</li><li>New tools each month</li></ul></div>
+    <div class="card"><h3>Run &amp; evals</h3><div class="price">$490 <small>/ month</small></div><ul><li>Hosting, monitoring, on-call</li><li>Spec and client updates</li><li>Usage analytics</li><li>New tools each month</li></ul></div>
   </div>
 </section>
 
