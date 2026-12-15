@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JazzHR inside Claude &amp; ChatGPT: unofficial prototype | Build0</title>
+<meta name="description" content="JazzHR inside Claude and ChatGPT: a free, unofficial MCP prototype with 10 tools. Runs locally with your own key.">
+<meta property="og:title" content="JazzHR inside Claude &amp; ChatGPT: unofficial prototype | Build0">
+<meta property="og:description" content="JazzHR inside Claude and ChatGPT: a free, unofficial MCP prototype with 10 tools. Runs locally with your own key.">
+<link rel="icon" href="../../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/brand.css">
+<link rel="stylesheet" href="../../demos/demo.css">
+</head>
+<body>
+<header class="header" id="hdr">
+  <div class="container">
+    <a class="logo" href="https://build0.ai" aria-label="Build0 home"><img src="../../assets/logo.png" alt="Build0"></a>
+    <nav aria-label="Main">
+      <a class="link" href="../../demos/">Prototypes</a>
+      <a class="link" href="../../#how">How it works</a>
+      <a class="link" href="../../index/">MCP Index</a>
+      <a class="btn btn-primary" href="../../#start">Free prototype <span class="arr">→</span></a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="container" style="text-align:center">
+    <p class="eyebrow">Prototype · Unofficial</p>
+    <h1>JazzHR inside Claude &amp; ChatGPT</h1>
+    <p class="lead">A working prototype that lets HR and hiring managers use JazzHR from inside Claude Desktop, Cursor or any MCP client.</p>
+    <div class="ctas">
+      <a class="btn btn-primary btn-lg" href="#try">Try it in 2 minutes <span class="arr">→</span></a>
+      <a class="btn btn-secondary btn-lg" href="../../#start">Get the official version <span class="arr">→</span></a>
+    </div>
+    <p class="trust">10 tools · 8 read-only · 2 ask before changing · Runs locally with your own key</p>
+    <div class="window" aria-label="Example: asking JazzHR a question from Claude">
+      <div class="window-inner">
+        <div class="window-bar"><span class="dots"><i></i><i></i><i></i></span>Claude · connected to <strong style="color:var(--ink);font-weight:500">&nbsp;JazzHR</strong></div>
+        <div class="chat">
+          <div class="bubble user">What jobs do we have open?</div>
+          <div><span class="toolcall">⚙ jazzhr · <b>list_jobs</b>(…)</span></div>
+          <div class="result live"><span class="pulse"></span>Returns live data from your JazzHR account</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="block alt" id="tools">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">10 tools</p>
+      <h2>What JazzHR can do in chat</h2>
+      <p class="lead">Each tool maps to a real JazzHR API call. Anything that changes data asks you first.</p>
+    </div>
+    <div class="grid tools">
+      <div class="card tool"><code class="tname">list_jobs</code><h3>List jobs</h3><p>List job postings, filtered by status, title, department, city or open date. Returns title, department, location, status, hiring lead and open date. Use this first to find a job id when the user names a role, e.g. 'the warehouse job'. Use status 'Open' for current openings.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">get_job</code><h3>Get job</h3><p>Get one job posting in full: description, requirements, location, salary range, hiring lead, workflow and status.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">list_applicants</code><h3>List applicants</h3><p>List applicants, filtered by job, apply date range, name, rating or workflow status. Answers 'how many applicants for the warehouse job this week?' (pass job_id and from_apply_date = Monday, then count) and 'who applied today?'. Get job_id from list_jobs. Returns name, email, phone, job, apply date and current status.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">get_applicant</code><h3>Get applicant</h3><p>Get an applicant's full profile: contact details, address, source, resume text, answers to the application questions and the jobs they applied to.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">list_job_pipeline</code><h3>Job pipeline</h3><p>List applicant-to-job links for a job: each applicant with their current workflow step and rating. Use to see where candidates sit in the pipeline, e.g. 'who's at the interview stage for the warehouse job?'. Pass workflow_step_id (from list_workflows) to see one stage.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">list_workflows</code><h3>Hiring workflows and stages</h3><p>List the hiring workflows and their steps (New, Screening, Interview, Offer, Hired...) with step IDs. Use before moving an applicant so the stage ID matches exactly.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">list_recent_hires</code><h3>List hires</h3><p>List candidates who were hired. Answers 'who did we hire recently?'.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">list_users</code><h3>List team members</h3><p>List JazzHR users (recruiters, managers, administrators) with their user IDs. Use to resolve a hiring manager or recruiter name to an ID.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">add_applicant_note</code><h3>Add note to applicant</h3><p>Add a note to an applicant's record, e.g. 'Log a note on Dana Reyes: great phone screen, available to start Jan 5'. Always confirm the applicant and the exact note text with the user first.</p><span class="badge rw">Asks before changing</span></div>
+      <div class="card tool"><code class="tname">move_applicant_to_stage</code><h3>Move applicant to a stage</h3><p>Move an applicant to a different workflow step for a job, e.g. 'Move Dana Reyes to Interview for the warehouse job'. Get the step ID from list_workflows. Always confirm the applicant, job and target stage with the user before calling.</p><span class="badge rw">Asks before changing</span></div>
+    </div>
+  </div>
+</section>
+<section class="block" id="try">
+  <div class="container narrow">
+    <div class="section-head">
+      <p class="eyebrow">Setup · 2 minutes</p>
+      <h2>Try it in 2 minutes</h2>
+      <p class="lead">You need Claude Desktop and Node.js. Nothing goes through Build0's servers.</p>
+    </div>
+    <div class="steplist">
+<div class="step"><span class="num">1</span><div>In JazzHR: Settings → Integrations → API, copy your API key.</div></div>
+<div class="step"><span class="num">2</span><div>Claude Desktop → Settings → Developer → Edit Config, then add:</div></div>
+<div class="codebox"><div class="codebar"><span>json · claude_desktop_config.json</span><button class="copy" type="button" data-target="code0">Copy</button></div><pre><code id="code0">{
+  &quot;mcpServers&quot;: {
+    &quot;jazzhr&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;github:build0-ai/mcp-demos&quot;, &quot;jazzhr&quot;],
+      &quot;env&quot;: { &quot;JAZZHR_API_KEY&quot;: &quot;your key&quot; }
+    }
+  }
+}</code></pre></div>
+<div class="step"><span class="num">3</span><div>Restart Claude and ask: <em>&quot;For each open job, how many people applied in the last 7 days and how many are still unreviewed?&quot;</em></div></div>
+<p class="note-line">JazzHR's API (<a href="https://api.resumatorapi.com/v1" rel="noopener">https://api.resumatorapi.com/v1</a>) takes the key as an <code>apikey</code> query parameter and returns 100 results per page; the assistant pages through when it needs more.</p>
+    </div>
+  </div>
+</section>
+<section class="block alt">
+  <div class="container narrow">
+    <div class="section-head">
+      <p class="eyebrow">Beyond the prototype</p>
+      <h2>What the official version adds</h2>
+    </div>
+    <ul class="checklist twocol"><li>OAuth sign-in (no API keys)</li><li>Hosted remote server (works in ChatGPT and claude.ai web/mobile, not just desktop)</li><li>An in-chat UI (pipeline board, candidate cards)</li><li>Tool evals across assistants</li><li>Listings in the Claude and ChatGPT directories</li></ul>
+  </div>
+</section>
+<section class="block" style="padding-top:88px">
+  <div class="container">
+    <div class="cta-band">
+      <h2>Want this inside JazzHR for real?</h2>
+      <p class="lead">We build, host and test the official MCP server and in-chat app, with OAuth, write tools and directory listings. Free working prototype first.</p>
+      <a class="btn btn-primary btn-lg" href="../../#start">Get the official version <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="container">
+    <a class="logo" href="https://build0.ai"><img src="../../assets/logo.png" alt="Build0" style="height:20px"></a>
+    <span>© 2026 Build0 · <a href="../../demos/">Prototypes</a> · <a href="../../index/">MCP Index</a> · <a href="https://github.com/build0-ai/mcp-demos">GitHub</a> · <a href="mailto:team@build0.ai">team@build0.ai</a></span>
+  </div>
+  <div class="container"><p class="fine">Unofficial prototype built by Build0 on JazzHR's public API. Not affiliated with JazzHR. Runs locally with your own key.</p></div>
+</footer>
+<script>addEventListener('scroll',()=>document.getElementById('hdr').classList.toggle('scrolled',scrollY>8),{passive:true})</script>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+  var el=document.getElementById(b.dataset.target);var txt=el.innerText;
+  var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}else fallback();
+  function fallback(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done()}catch(e){}s.removeAllRanges()}
+})});
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloomerang inside Claude &amp; ChatGPT: unofficial prototype | Build0</title>
+<meta name="description" content="Bloomerang inside Claude and ChatGPT: a free, unofficial MCP prototype with 10 tools. Runs locally with your own key.">
+<meta property="og:title" content="Bloomerang inside Claude &amp; ChatGPT: unofficial prototype | Build0">
+<meta property="og:description" content="Bloomerang inside Claude and ChatGPT: a free, unofficial MCP prototype with 10 tools. Runs locally with your own key.">
+<link rel="icon" href="../../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/brand.css">
+<link rel="stylesheet" href="../../demos/demo.css">
+</head>
+<body>
+<header class="header" id="hdr">
+  <div class="container">
+    <a class="logo" href="https://build0.ai" aria-label="Build0 home"><img src="../../assets/logo.png" alt="Build0"></a>
+    <nav aria-label="Main">
+      <a class="link" href="../../demos/">Prototypes</a>
+      <a class="link" href="../../#how">How it works</a>
+      <a class="link" href="../../index/">MCP Index</a>
+      <a class="btn btn-primary" href="../../#start">Free prototype <span class="arr">→</span></a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="container" style="text-align:center">
+    <p class="eyebrow">Prototype · Unofficial</p>
+    <h1>Bloomerang inside Claude &amp; ChatGPT</h1>
+    <p class="lead">A working prototype that lets nonprofit development teams use Bloomerang from inside Claude Desktop, Cursor or any MCP client.</p>
+    <div class="ctas">
+      <a class="btn btn-primary btn-lg" href="#try">Try it in 2 minutes <span class="arr">→</span></a>
+      <a class="btn btn-secondary btn-lg" href="../../#start">Get the official version <span class="arr">→</span></a>
+    </div>
+    <p class="trust">10 tools · 9 read-only · 1 ask before changing · Runs locally with your own key</p>
+    <div class="window" aria-label="Example: asking Bloomerang a question from Claude">
+      <div class="window-inner">
+        <div class="window-bar"><span class="dots"><i></i><i></i><i></i></span>Claude · connected to <strong style="color:var(--ink);font-weight:500">&nbsp;Bloomerang</strong></div>
+        <div class="chat">
+          <div class="bubble user">Pull up Mary Johnson.</div>
+          <div><span class="toolcall">⚙ bloomerang · <b>search_constituents</b>(…)</span></div>
+          <div class="result live"><span class="pulse"></span>Returns live data from your Bloomerang account</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="block alt" id="tools">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">10 tools</p>
+      <h2>What Bloomerang can do in chat</h2>
+      <p class="lead">Each tool maps to a real Bloomerang API call. Anything that changes data asks you first.</p>
+    </div>
+    <div class="grid tools">
+      <div class="card tool"><code class="tname">search_constituents</code><h3>Find a donor</h3><p>Search constituents (donors, households, organizations) by name, email or other identifying text. Use first to find a constituent id when the user names someone, e.g. 'Mary Johnson'.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">get_constituent</code><h3>Donor profile</h3><p>Get a constituent's full profile: contact info, giving totals (first/last gift, largest gift, lifetime total), engagement level, custom fields.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">get_constituent_timeline</code><h3>Donor timeline</h3><p>A constituent's activity timeline: gifts, interactions, notes and tasks in order. Answers 'when did we last talk to Mary and what did she give?'.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">list_gifts</code><h3>List gifts and transactions</h3><p>List transactions (donations, pledges, pledge payments, recurring gifts), optionally for one donor, by type or amount, newest first. Answers 'what did the Smith family give this year?' and 'show gifts over $1,000'.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">get_transaction</code><h3>Get a gift</h3><p>Get one transaction with its designations (fund, campaign, appeal), payment method, receipt status and notes.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">list_recent_constituents</code><h3>Recently changed donors</h3><p>List constituents most recently modified, e.g. 'who was added or updated this week?'. Use lastModified (ISO date) to limit.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">list_interactions</code><h3>List donor interactions</h3><p>List logged touchpoints (calls, emails, meetings, thank-yous), optionally for one donor or channel. Answers 'have we thanked Mary for her last gift?'.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">list_funds</code><h3>List funds</h3><p>List the organization's funds, to resolve a fund name to its id and see what is active.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">list_campaigns</code><h3>List campaigns</h3><p>List fundraising campaigns with goals and totals raised. Answers 'how is the year-end appeal doing?'.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">log_interaction</code><h3>Log a donor interaction</h3><p>Log an interaction (call, email, meeting, thank-you) on a constituent's record. Show the user the details and confirm with them first.</p><span class="badge rw">Asks before changing</span></div>
+    </div>
+  </div>
+</section>
+<section class="block" id="try">
+  <div class="container narrow">
+    <div class="section-head">
+      <p class="eyebrow">Setup · 2 minutes</p>
+      <h2>Try it in 2 minutes</h2>
+      <p class="lead">You need Claude Desktop and Node.js. Nothing goes through Build0's servers.</p>
+    </div>
+    <div class="steplist">
+<div class="step"><span class="num">1</span><div>In Bloomerang: click your user icon → Edit My User → API keys → generate a private key (Administrator users only). Treat it like a password: it has full access.</div></div>
+<div class="step"><span class="num">2</span><div>Claude Desktop → Settings → Developer → Edit Config, then add:</div></div>
+<div class="codebox"><div class="codebar"><span>json · claude_desktop_config.json</span><button class="copy" type="button" data-target="code0">Copy</button></div><pre><code id="code0">{
+  &quot;mcpServers&quot;: {
+    &quot;bloomerang&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;github:build0-ai/mcp-demos&quot;, &quot;bloomerang&quot;],
+      &quot;env&quot;: { &quot;BLOOMERANG_API_KEY&quot;: &quot;your private key&quot; }
+    }
+  }
+}</code></pre></div>
+<div class="step"><span class="num">3</span><div>Restart Claude and ask: <em>&quot;Which donors gave over $500 last year but haven't given or been contacted in the last 6 months?&quot;</em></div></div>
+    </div>
+  </div>
+</section>
+<section class="block alt">
+  <div class="container narrow">
+    <div class="section-head">
+      <p class="eyebrow">Beyond the prototype</p>
+      <h2>What the official version adds</h2>
+    </div>
+    <ul class="checklist twocol"><li>OAuth sign-in (no API keys)</li><li>Hosted remote server (works in ChatGPT and claude.ai web/mobile, not just desktop)</li><li>An in-chat UI (donor cards, giving timeline)</li><li>Tool evals across assistants</li><li>Listings in the Claude and ChatGPT directories</li></ul>
+  </div>
+</section>
+<section class="block" style="padding-top:88px">
+  <div class="container">
+    <div class="cta-band">
+      <h2>Want this inside Bloomerang for real?</h2>
+      <p class="lead">We build, host and test the official MCP server and in-chat app, with OAuth, write tools and directory listings. Free working prototype first.</p>
+      <a class="btn btn-primary btn-lg" href="../../#start">Get the official version <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="container">
+    <a class="logo" href="https://build0.ai"><img src="../../assets/logo.png" alt="Build0" style="height:20px"></a>
+    <span>© 2026 Build0 · <a href="../../demos/">Prototypes</a> · <a href="../../index/">MCP Index</a> · <a href="https://github.com/build0-ai/mcp-demos">GitHub</a> · <a href="mailto:team@build0.ai">team@build0.ai</a></span>
+  </div>
+  <div class="container"><p class="fine">Unofficial prototype built by Build0 on Bloomerang's public API. Not affiliated with Bloomerang. Runs locally with your own key.</p></div>
+</footer>
+<script>addEventListener('scroll',()=>document.getElementById('hdr').classList.toggle('scrolled',scrollY>8),{passive:true})</script>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+  var el=document.getElementById(b.dataset.target);var txt=el.innerText;
+  var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}else fallback();
+  function fallback(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done()}catch(e){}s.removeAllRanges()}
+})});
+</script>
+</body>
+</html>

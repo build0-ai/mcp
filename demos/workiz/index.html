@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workiz inside Claude &amp; ChatGPT: unofficial prototype | Build0</title>
+<meta name="description" content="Workiz inside Claude and ChatGPT: a free, unofficial MCP prototype with 10 tools. Runs locally with your own key.">
+<meta property="og:title" content="Workiz inside Claude &amp; ChatGPT: unofficial prototype | Build0">
+<meta property="og:description" content="Workiz inside Claude and ChatGPT: a free, unofficial MCP prototype with 10 tools. Runs locally with your own key.">
+<link rel="icon" href="../../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/brand.css">
+<link rel="stylesheet" href="../../demos/demo.css">
+</head>
+<body>
+<header class="header" id="hdr">
+  <div class="container">
+    <a class="logo" href="https://build0.ai" aria-label="Build0 home"><img src="../../assets/logo.png" alt="Build0"></a>
+    <nav aria-label="Main">
+      <a class="link" href="../../demos/">Prototypes</a>
+      <a class="link" href="../../#how">How it works</a>
+      <a class="link" href="../../index/">MCP Index</a>
+      <a class="btn btn-primary" href="../../#start">Free prototype <span class="arr">→</span></a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="container" style="text-align:center">
+    <p class="eyebrow">Prototype · Unofficial</p>
+    <h1>Workiz inside Claude &amp; ChatGPT</h1>
+    <p class="lead">A working prototype that lets field service businesses use Workiz from inside Claude Desktop, Cursor or any MCP client.</p>
+    <div class="ctas">
+      <a class="btn btn-primary btn-lg" href="#try">Try it in 2 minutes <span class="arr">→</span></a>
+      <a class="btn btn-secondary btn-lg" href="../../#start">Get the official version <span class="arr">→</span></a>
+    </div>
+    <p class="trust">10 tools · 10 read-only · Runs locally with your own key</p>
+    <div class="window" aria-label="Example: asking Workiz a question from Claude">
+      <div class="window-inner">
+        <div class="window-bar"><span class="dots"><i></i><i></i><i></i></span>Claude · connected to <strong style="color:var(--ink);font-weight:500">&nbsp;Workiz</strong></div>
+        <div class="chat">
+          <div class="bubble user">Which jobs are still open?</div>
+          <div><span class="toolcall">⚙ workiz · <b>list_jobs</b>(…)</span></div>
+          <div class="result live"><span class="pulse"></span>Returns live data from your Workiz account</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="block">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Jobs to be done</p>
+      <h2>Built for dispatchers and field service owners</h2>
+      <p class="lead">The everyday questions this prototype is designed around.</p>
+    </div>
+    <div class="tablewrap jobs"><table class="idx"><thead><tr><th>Job</th><th>What you'd ask</th><th>How often</th></tr></thead><tbody>
+<tr><td data-label="Job"><strong>Today's schedule</strong></td><td data-label="What you'd ask">&quot;What is on the schedule today and who is assigned?&quot;</td><td data-label="How often">daily</td></tr>
+<tr><td data-label="Job"><strong>Open jobs</strong></td><td data-label="What you'd ask">&quot;Which jobs are still open?&quot;</td><td data-label="How often">daily</td></tr>
+<tr><td data-label="Job"><strong>Find a job by customer or phone</strong></td><td data-label="What you'd ask">&quot;Find the Martinez water heater job&quot;</td><td data-label="How often">daily</td></tr>
+<tr><td data-label="Job"><strong>Read tech notes</strong></td><td data-label="What you'd ask">&quot;What did the tech write on the Martinez job?&quot;</td><td data-label="How often">daily</td></tr>
+<tr><td data-label="Job"><strong>Open leads</strong></td><td data-label="What you'd ask">&quot;Which leads are still being worked?&quot;</td><td data-label="How often">daily</td></tr>
+<tr><td data-label="Job"><strong>Overdue invoices</strong></td><td data-label="What you'd ask">&quot;Which invoices are past due?&quot;</td><td data-label="How often">weekly</td></tr>
+<tr><td data-label="Job"><strong>Customers with balances</strong></td><td data-label="What you'd ask">&quot;Which clients have past-due balances?&quot;</td><td data-label="How often">weekly</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+<section class="block alt" id="tools">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">10 tools</p>
+      <h2>What Workiz can do in chat</h2>
+      <p class="lead">Each tool maps to a real Workiz API call. Anything that changes data asks you first.</p>
+    </div>
+    <div class="grid tools">
+      <div class="card tool"><code class="tname">search</code><h3>Search jobs, leads, clients, invoices</h3><p>Search by any text (name, phone, address, job number) across jobs, leads, clients and invoices. Use first when the user names a customer or job. Answers 'find the Martinez water heater job'.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">list_jobs</code><h3>List jobs</h3><p>List jobs with customer, status, scheduled time, job type and assigned techs. Use isOpen=true for work not yet Done/Canceled and the date filters for a day or range, e.g. dateProperty=date, dateOperator=between, date=2026-12-14_2026-12-14 for today's schedule. Answers 'what is on the schedule today?' and 'which jobs are still open?'.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">get_job</code><h3>Get job</h3><p>Get one job in full: customer, address, status and sub-status, scheduled time, line items, totals, assigned team, custom fields.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">list_job_notes</code><h3>Job notes</h3><p>List the notes on a job (tech notes, dispatcher notes). Answers 'what did the tech write on the Martinez job?'.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">list_leads</code><h3>List leads</h3><p>List leads with contact, source, status and created date. Use isOpen=true for leads still being worked. Answers 'what new leads came in this week?' and 'which leads haven't been converted?'.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">get_lead</code><h3>Get lead</h3><p>Get one lead in full: contact, address, service requested, source, status, notes and assigned team.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">list_clients</code><h3>List clients</h3><p>List customers, searchable by name/phone/company, with optional filter for past-due or due balances. Answers 'who owes us money?' (isDue=PastDue) and 'find the client Dana Brooks'.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">get_client</code><h3>Get client</h3><p>Get one client in full: contacts, addresses, tags, balance, and custom fields.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">list_invoices</code><h3>List invoices</h3><p>List invoices with client, job, status, total and balance. Use isDue=PastDue for overdue. Answers 'which invoices are overdue?' and 'what did we invoice this month?'.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">list_team</code><h3>List team members</h3><p>List users (technicians, dispatchers) with IDs, to resolve names like 'Mike's jobs'.</p><span class="badge ro">Read-only</span></div>
+    </div>
+  </div>
+</section>
+<section class="block" id="try">
+  <div class="container narrow">
+    <div class="section-head">
+      <p class="eyebrow">Setup · about 5 minutes</p>
+      <h2>Try it in 2 minutes</h2>
+      <p class="lead">You need Claude Desktop and Node.js. Nothing goes through Build0's servers.</p>
+    </div>
+    <div class="steplist">
+<p class="note-line">This prototype is read-only and uses the Workiz Developer API (v2), which needs the Developer API add-on on your Workiz plan:</p>
+<div class="step"><span class="num">1</span><div>In Workiz, open the Developer page and generate your API credentials (see <a href="https://developer.workiz.com" rel="noopener">https://developer.workiz.com</a>).</div></div>
+<div class="step"><span class="num">2</span><div>Copy the API token (sent as <code>Authorization: Bearer</code>).</div></div>
+<div class="step"><span class="num">3</span><div>Claude Desktop → Settings → Developer → Edit Config, then add:</div></div>
+<div class="codebox"><div class="codebar"><span>json · claude_desktop_config.json</span><button class="copy" type="button" data-target="code0">Copy</button></div><pre><code id="code0">{
+  &quot;mcpServers&quot;: {
+    &quot;workiz&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;github:build0-ai/mcp-demos&quot;, &quot;workiz&quot;],
+      &quot;env&quot;: { &quot;WORKIZ_API_TOKEN&quot;: &quot;your token&quot; }
+    }
+  }
+}</code></pre></div>
+<div class="step"><span class="num">4</span><div>Restart Claude and ask: <em>&quot;Show today's schedule, flag any jobs that are still open from earlier this week, and list invoices that are past due.&quot;</em></div></div>
+    </div>
+  </div>
+</section>
+<section class="block alt">
+  <div class="container narrow">
+    <div class="section-head">
+      <p class="eyebrow">Beyond the prototype</p>
+      <h2>What the official version adds</h2>
+    </div>
+    <ul class="checklist twocol"><li>OAuth sign-in (no pasted tokens)</li><li>Hosted remote server (works in ChatGPT and claude.ai web/mobile, not just desktop)</li><li>An in-chat UI</li><li>Tool evals across assistants</li><li>Listings in the Claude and ChatGPT directories</li></ul>
+  </div>
+</section>
+<section class="block" style="padding-top:88px">
+  <div class="container">
+    <div class="cta-band">
+      <h2>Want this inside Workiz for real?</h2>
+      <p class="lead">We build, host and test the official MCP server and in-chat app, with OAuth, write tools and directory listings. Free working prototype first.</p>
+      <a class="btn btn-primary btn-lg" href="../../#start">Get the official version <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="container">
+    <a class="logo" href="https://build0.ai"><img src="../../assets/logo.png" alt="Build0" style="height:20px"></a>
+    <span>© 2026 Build0 · <a href="../../demos/">Prototypes</a> · <a href="../../index/">MCP Index</a> · <a href="https://github.com/build0-ai/mcp-demos">GitHub</a> · <a href="mailto:team@build0.ai">team@build0.ai</a></span>
+  </div>
+  <div class="container"><p class="fine">Unofficial prototype built by Build0 on Workiz's public API. Not affiliated with Workiz. Runs locally with your own key.</p></div>
+</footer>
+<script>addEventListener('scroll',()=>document.getElementById('hdr').classList.toggle('scrolled',scrollY>8),{passive:true})</script>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+  var el=document.getElementById(b.dataset.target);var txt=el.innerText;
+  var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}else fallback();
+  function fallback(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done()}catch(e){}s.removeAllRanges()}
+})});
+</script>
+</body>
+</html>

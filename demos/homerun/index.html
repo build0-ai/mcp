@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homerun inside Claude &amp; ChatGPT: unofficial prototype | Build0</title>
+<meta name="description" content="Homerun inside Claude and ChatGPT: a free, unofficial MCP prototype with 10 tools. Runs locally with your own key.">
+<meta property="og:title" content="Homerun inside Claude &amp; ChatGPT: unofficial prototype | Build0">
+<meta property="og:description" content="Homerun inside Claude and ChatGPT: a free, unofficial MCP prototype with 10 tools. Runs locally with your own key.">
+<link rel="icon" href="../../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/brand.css">
+<link rel="stylesheet" href="../../demos/demo.css">
+</head>
+<body>
+<header class="header" id="hdr">
+  <div class="container">
+    <a class="logo" href="https://build0.ai" aria-label="Build0 home"><img src="../../assets/logo.png" alt="Build0"></a>
+    <nav aria-label="Main">
+      <a class="link" href="../../demos/">Prototypes</a>
+      <a class="link" href="../../#how">How it works</a>
+      <a class="link" href="../../index/">MCP Index</a>
+      <a class="btn btn-primary" href="../../#start">Free prototype <span class="arr">→</span></a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="container" style="text-align:center">
+    <p class="eyebrow">Prototype · Unofficial</p>
+    <h1>Homerun inside Claude &amp; ChatGPT</h1>
+    <p class="lead">A working prototype that lets hiring teams use Homerun from inside Claude Desktop, Cursor or any MCP client.</p>
+    <div class="ctas">
+      <a class="btn btn-primary btn-lg" href="#try">Try it in 2 minutes <span class="arr">→</span></a>
+      <a class="btn btn-secondary btn-lg" href="../../#start">Get the official version <span class="arr">→</span></a>
+    </div>
+    <p class="trust">10 tools · 8 read-only · 2 ask before changing · Runs locally with your own key</p>
+    <div class="window" aria-label="Example: asking Homerun a question from Claude">
+      <div class="window-inner">
+        <div class="window-bar"><span class="dots"><i></i><i></i><i></i></span>Claude · connected to <strong style="color:var(--ink);font-weight:500">&nbsp;Homerun</strong></div>
+        <div class="chat">
+          <div class="bubble user">What roles do we have open and how many candidates in each?</div>
+          <div><span class="toolcall">⚙ homerun · <b>list_vacancies</b>(…)</span></div>
+          <div class="result live"><span class="pulse"></span>Returns live data from your Homerun account</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="block">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Jobs to be done</p>
+      <h2>Built for hiring managers at small companies</h2>
+      <p class="lead">The everyday questions this prototype is designed around.</p>
+    </div>
+    <div class="tablewrap jobs"><table class="idx"><thead><tr><th>Job</th><th>What you'd ask</th><th>How often</th></tr></thead><tbody>
+<tr><td data-label="Job"><strong>Open roles snapshot</strong></td><td data-label="What you'd ask">&quot;What roles do we have open and how many candidates in each?&quot;</td><td data-label="How often">weekly</td></tr>
+<tr><td data-label="Job"><strong>Who is at a stage</strong></td><td data-label="What you'd ask">&quot;Who is at the interview stage for the Designer role?&quot;</td><td data-label="How often">daily</td></tr>
+<tr><td data-label="Job"><strong>Review a candidate</strong></td><td data-label="What you'd ask">&quot;Pull up Alex's application and the team notes&quot;</td><td data-label="How often">daily</td></tr>
+<tr><td data-label="Job"><strong>Record interview feedback</strong></td><td data-label="What you'd ask">&quot;Add a note on Alex: strong portfolio, check references&quot;</td><td data-label="How often">daily</td></tr>
+<tr><td data-label="Job"><strong>Advance a candidate</strong></td><td data-label="What you'd ask">&quot;Move Alex to the offer stage&quot;</td><td data-label="How often">daily</td></tr>
+<tr><td data-label="Job"><strong>Candidate tags</strong></td><td data-label="What you'd ask">&quot;What tags are on Alex?&quot;</td><td data-label="How often">weekly</td></tr>
+<tr><td data-label="Job"><strong>Rejection reasons lookup</strong></td><td data-label="What you'd ask">&quot;List our disqualification reasons&quot;</td><td data-label="How often">weekly</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+<section class="block alt" id="tools">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">10 tools</p>
+      <h2>What Homerun can do in chat</h2>
+      <p class="lead">Each tool maps to a real Homerun API call. Anything that changes data asks you first.</p>
+    </div>
+    <div class="grid tools">
+      <div class="card tool"><code class="tname">list_vacancies</code><h3>List jobs</h3><p>List vacancies (jobs) with status, location, department and candidate counts. Use first to find a vacancy_id when the user names a role, e.g. 'the Product Designer role'.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">get_vacancy</code><h3>Get job with pipeline stages</h3><p>Get one vacancy with its hiring stages (ids and names), location, department, job owner and salary indication. Use to find a stage id before moving a candidate.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">list_applications</code><h3>List candidates</h3><p>List job applications (candidates), filterable by vacancy, stage or disqualified status, including stage. Answers 'who applied for the Designer role?' and 'who is in the interview stage?'.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">get_application</code><h3>Get candidate</h3><p>Get a candidate's full application: contact details, experience, stage, source and form answers.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">list_application_notes</code><h3>Candidate notes</h3><p>List the team notes on a candidate. Answers 'what did the team say about Alex after the interview?'.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">list_disqualification_reasons</code><h3>Rejection reasons</h3><p>List the configured disqualification (rejection) reasons with ids.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">list_tags</code><h3>List tags</h3><p>List candidate tags available in the account.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">list_application_tags</code><h3>Tags on a candidate</h3><p>List the tags attached to a candidate.</p><span class="badge ro">Read-only</span></div>
+      <div class="card tool"><code class="tname">add_application_note</code><h3>Add note to candidate</h3><p>Add a team note to a candidate, e.g. interview feedback the user dictates. Confirm the exact text with the user first.</p><span class="badge rw">Asks before changing</span></div>
+      <div class="card tool"><code class="tname">move_application_stage</code><h3>Move candidate to a stage</h3><p>Move a candidate to another hiring stage (stage id from get_vacancy). Always confirm the candidate and target stage with the user first.</p><span class="badge rw">Asks before changing</span></div>
+    </div>
+  </div>
+</section>
+<section class="block" id="try">
+  <div class="container narrow">
+    <div class="section-head">
+      <p class="eyebrow">Setup · 2 minutes</p>
+      <h2>Try it in 2 minutes</h2>
+      <p class="lead">You need Claude Desktop and Node.js. Nothing goes through Build0's servers.</p>
+    </div>
+    <div class="steplist">
+<div class="step"><span class="num">1</span><div>In Homerun: Settings → Integrations → API → create a key with the scopes you want (read scopes are enough for most questions; notes and stage changes need write scopes).</div></div>
+<div class="step"><span class="num">2</span><div>Claude Desktop → Settings → Developer → Edit Config, then add:</div></div>
+<div class="codebox"><div class="codebar"><span>json · claude_desktop_config.json</span><button class="copy" type="button" data-target="code0">Copy</button></div><pre><code id="code0">{
+  &quot;mcpServers&quot;: {
+    &quot;homerun&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;github:build0-ai/mcp-demos&quot;, &quot;homerun&quot;],
+      &quot;env&quot;: { &quot;HOMERUN_API_KEY&quot;: &quot;your api key&quot; }
+    }
+  }
+}</code></pre></div>
+<div class="step"><span class="num">3</span><div>Restart Claude and ask: <em>&quot;For every open role, summarize the pipeline by stage and list candidates who have been waiting longest.&quot;</em></div></div>
+    </div>
+  </div>
+</section>
+<section class="block alt">
+  <div class="container narrow">
+    <div class="section-head">
+      <p class="eyebrow">Beyond the prototype</p>
+      <h2>What the official version adds</h2>
+    </div>
+    <ul class="checklist twocol"><li>OAuth sign-in (no API keys)</li><li>Hosted remote server (works in ChatGPT and claude.ai web/mobile, not just desktop)</li><li>An in-chat UI (pipeline board, candidate cards)</li><li>Tool evals across assistants</li><li>Listings in the Claude and ChatGPT directories</li></ul>
+  </div>
+</section>
+<section class="block" style="padding-top:88px">
+  <div class="container">
+    <div class="cta-band">
+      <h2>Want this inside Homerun for real?</h2>
+      <p class="lead">We build, host and test the official MCP server and in-chat app, with OAuth, write tools and directory listings. Free working prototype first.</p>
+      <a class="btn btn-primary btn-lg" href="../../#start">Get the official version <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="container">
+    <a class="logo" href="https://build0.ai"><img src="../../assets/logo.png" alt="Build0" style="height:20px"></a>
+    <span>© 2026 Build0 · <a href="../../demos/">Prototypes</a> · <a href="../../index/">MCP Index</a> · <a href="https://github.com/build0-ai/mcp-demos">GitHub</a> · <a href="mailto:team@build0.ai">team@build0.ai</a></span>
+  </div>
+  <div class="container"><p class="fine">Unofficial prototype built by Build0 on Homerun's public API. Not affiliated with Homerun. Runs locally with your own key.</p></div>
+</footer>
+<script>addEventListener('scroll',()=>document.getElementById('hdr').classList.toggle('scrolled',scrollY>8),{passive:true})</script>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+  var el=document.getElementById(b.dataset.target);var txt=el.innerText;
+  var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}else fallback();
+  function fallback(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done()}catch(e){}s.removeAllRanges()}
+})});
+</script>
+</body>
+</html>
