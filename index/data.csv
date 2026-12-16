@@ -13,9 +13,9 @@ property mgmt,AppFolio,https://www.appfolio.com,partner-only,OFFICIAL,https://ww
 property mgmt,Buildium,https://www.buildium.com,yes,COMMUNITY,none found,3,https://github.com/luthersystems/mcp-server-buildium,2026-12-15
 property mgmt,Yardi,https://www.yardi.com,partner-only,OFFICIAL,https://www.yardi.com/news/press-releases/yardi-adds-virtuoso-connector-for-claude-to-its-ai-platform/,1,https://github.com/AyushSinghSql/YARDI_MCP_SERVER,2026-12-15
 property mgmt,Rent Manager,https://www.rentmanager.com,yes,COMMUNITY,none found,4,https://github.com/camilleC/rental-manager-MCP,2026-12-15
-property mgmt,Propertyware,https://www.propertyware.com,yes,NONE,none found,0,,2026-12-15
+property mgmt,Propertyware,https://www.propertyware.com,yes,NONE,none found,0,,2026-12-16
 property mgmt,DoorLoop,https://www.doorloop.com,yes,OFFICIAL,https://www.doorloop.com/blog/doorloop-launches-mcp-connector-ask-your-ai-assistant-doorloop-gets-it-done,2,https://github.com/ricseasons/doorloop-mcp,2026-12-15
-property mgmt,Entrata,https://www.entrata.com,partner-only,NONE,none found,0,,2026-12-15
+property mgmt,Entrata,https://www.entrata.com,partner-only,NONE,none found,0,,2026-12-16
 property mgmt,TenantCloud,https://www.tenantcloud.com,no,COMMUNITY,none found,2,https://github.com/detroitpm/tenantcloud-mcp,2026-12-15
 vacation rental,Guesty,https://www.guesty.com,yes,OFFICIAL,https://open-api-docs.guesty.com/docs/guesty-mcp-server-beta,11,https://github.com/internet-dot/guesty-mcp-server,2026-12-15
 vacation rental,Hostaway,https://www.hostaway.com,yes,COMMUNITY,none found,10,https://github.com/prosperkartik/hostaway-mcp,2026-12-15
@@ -23,64 +23,64 @@ vacation rental,Lodgify,https://www.lodgify.com,yes,COMMUNITY,none found,3,https
 vacation rental,OwnerRez,https://www.ownerrez.com,yes,COMMUNITY,none found,5,https://github.com/buildwithmanag/ownerrez-mcp,2026-12-15
 vacation rental,Hospitable,https://hospitable.com,yes,OFFICIAL,https://hospitable.com/features/mcp,6,https://github.com/FBRMike/hospitable-mcp,2026-12-15
 vacation rental,Smoobu,https://www.smoobu.com,yes,COMMUNITY,none found,3,https://github.com/momodemo333/mcp-smoobu,2026-12-15
-vacation rental,Streamline VRS,https://www.streamlinevrs.com,partner-only (unverified),NONE,none found,0,,2026-12-15
-vacation rental,Uplisting,https://www.uplisting.io,yes,NONE,none found,0,,2026-12-15
+vacation rental,Streamline VRS,https://www.streamlinevrs.com,partner-only (unverified),NONE,none found,0,,2026-12-16
+vacation rental,Uplisting,https://www.uplisting.io,yes,NONE,none found,0,,2026-12-16
 legal practice,Clio,https://www.clio.com,yes,OFFICIAL,https://www.clio.com/about/press/connect-clio-to-claude/,36,,2026-12-15
 legal practice,MyCase,https://www.mycase.com,partner-only,OFFICIAL,https://supportcenter.mycase.com/en/articles/16237229-mycase-mcp,2,https://github.com/oktopeak/mycase-mcp,2026-12-15
 legal practice,PracticePanther,https://www.practicepanther.com,yes,COMMUNITY,none found,2,https://github.com/sanjibani/practicepanther-mcp,2026-12-15
 legal practice,Smokeball,https://www.smokeball.com,partner-only,COMMUNITY,none found,1,https://github.com/RosenAdvertising/smokeball-mcp,2026-12-15
 legal practice,Filevine,https://www.filevine.com,yes,OFFICIAL,https://support.filevine.com/hc/en-us/articles/56321309703707,4,https://github.com/RosenAdvertising/filevine-mcp,2026-12-15
-legal practice,CASEpeer,https://www.casepeer.com,partner-only (unverified),NONE,none found,0,,2026-12-15
+legal practice,CASEpeer,https://www.casepeer.com,partner-only (unverified),NONE,none found,0,,2026-12-16
 legal practice,LEAP,https://www.leap.us,partner-only (unverified),COMMUNITY,none found,44,https://github.com/sid-thephysicskid/leap-mcp,2026-12-15
 legal practice,Actionstep,https://www.actionstep.com,yes,OFFICIAL,https://docs.actionstep.com/mcp-server/,1,https://github.com/RosenAdvertising/actionstep-mcp,2026-12-15
 legal practice,NetDocuments,https://www.netdocuments.com,yes,OFFICIAL,https://www.netdocuments.com/ndconnect,0,,2026-12-15
 legal intake,Lawmatics,https://www.lawmatics.com,yes,COMMUNITY,none found,8,https://github.com/dschnurbusch/lawmatics-mcp-server,2026-12-15
-legal intake,Clio Grow,https://www.clio.com/products/grow,yes,NONE,unverified (Clio's connector is Clio Work/Manage; Grow not confirmed),0,,2026-12-15
+legal intake,Clio Grow,https://www.clio.com/products/grow,yes,NONE,unverified (Clio's connector is Clio Work/Manage; Grow not confirmed),0,,2026-12-16
 legal intake,Smith.ai,https://smith.ai,partner-only (unverified),COMMUNITY,none found,7,https://github.com/Ryanike1022/BookSmith_AI,2026-12-15
-legal intake,Ruby Receptionist,https://www.ruby.com,no (unverified),NONE,none found,0,,2026-12-15
-legal intake,Intaker,https://intaker.com,partner-only (unverified),NONE,none found,180,,2026-12-15
+legal intake,Ruby Receptionist,https://www.ruby.com,no (unverified),NONE,none found,0,,2026-12-16
+legal intake,Intaker,https://intaker.com,partner-only (unverified),NONE,none found,180,,2026-12-16
 healthcare practice,SimplePractice,https://www.simplepractice.com,no,COMMUNITY,none found,1,https://github.com/chrischall/simplepractice-mcp,2026-12-15
 healthcare practice,Jane App,https://jane.app,partner-only,COMMUNITY,none found,1,https://github.com/cotlet-connect/jane-app-mcp,2026-12-15
 healthcare practice,Cliniko,https://www.cliniko.com,yes,COMMUNITY,none found,8,https://github.com/BoabAI/mcp-cliniko,2026-12-15
-healthcare practice,TherapyNotes,https://www.therapynotes.com,no,NONE,unverified,1,,2026-12-15
+healthcare practice,TherapyNotes,https://www.therapynotes.com,no,NONE,unverified,1,,2026-12-16
 healthcare practice,Practice Better,https://practicebetter.io,partner-only,COMMUNITY,none found,1,https://github.com/sethbang/practice-better-mcp,2026-12-15
 healthcare practice,Tebra,https://www.tebra.com,partner-only,COMMUNITY,none found,4,https://github.com/jamesrosing/tebra-mcp-server,2026-12-15
 healthcare practice,WebPT,https://www.webpt.com,partner-only,COMMUNITY,none found,1,https://github.com/cotlet-connect/webpt-mcp,2026-12-15
 healthcare practice,Healthie,https://www.gethealthie.com,yes,OFFICIAL,"https://www.gethealthie.com/blog/build-on-healthie-faster-with-ai-coding-agents-and-mcp (Healthie Dev Assist, dev-focused GraphQL MCP)",0,,2026-12-15
 dental/vet,Dentrix,https://www.dentrix.com,partner-only,OFFICIAL,"https://www.henryscheinone.com/about-us/press-release/dentrix-ascend-opens-mcp-layer/ (Dentrix Ascend only, not legacy Dentrix G)",0,,2026-12-15
-dental/vet,Eaglesoft,https://www.pattersondental.com,partner-only,NONE,none found,0,,2026-12-15
+dental/vet,Eaglesoft,https://www.pattersondental.com,partner-only,NONE,none found,0,,2026-12-16
 dental/vet,Open Dental,https://www.opendental.com,yes,COMMUNITY,none found,3,https://github.com/sanjibani/open-dental-mcp,2026-12-15
-dental/vet,Curve Dental,https://www.curvedental.com,partner-only,NONE,none found,0,,2026-12-15
+dental/vet,Curve Dental,https://www.curvedental.com,partner-only,NONE,none found,0,,2026-12-16
 dental/vet,Weave,https://www.getweave.com,partner-only,COMMUNITY,none found,156,https://github.com/hsingjui/ContextWeaver,2026-12-15
 dental/vet,ezyVet,https://www.ezyvet.com,yes,COMMUNITY,none found,2,https://github.com/sanjibani/ezyvet-mcp,2026-12-15
-dental/vet,Shepherd Veterinary,https://www.shepherd.vet,no,NONE,none found,0,,2026-12-15
+dental/vet,Shepherd Veterinary,https://www.shepherd.vet,no,NONE,none found,0,,2026-12-16
 dental/vet,Provet Cloud,https://www.provet.cloud,yes,OFFICIAL,https://www.provet.com/blog/provet-mcp-practice-data-ai-tools,1,https://github.com/NoBanks/provet-mcp,2026-12-15
-dental/vet,Covetrus Pulse,https://covetrus.com,partner-only,NONE,none found,0,,2026-12-15
-dental/vet,Instinct Science,https://instinct.vet,partner-only,NONE,none found,0,,2026-12-15
+dental/vet,Covetrus Pulse,https://covetrus.com,partner-only,NONE,none found,0,,2026-12-16
+dental/vet,Instinct Science,https://instinct.vet,partner-only,NONE,none found,0,,2026-12-16
 salon/spa/fitness,Mindbody,https://www.mindbodyonline.com,yes,COMMUNITY,none found,9,https://github.com/vespo92/MindbodyMCP,2026-12-15
-salon/spa/fitness,Vagaro,https://www.vagaro.com,yes,NONE,none found,0,,2026-12-15
+salon/spa/fitness,Vagaro,https://www.vagaro.com,yes,NONE,none found,0,,2026-12-16
 salon/spa/fitness,Fresha,https://www.fresha.com,partner-only,COMMUNITY,none found,11,https://github.com/cotletdev/fresha-api-mcp-server,2026-12-15
 salon/spa/fitness,Square Appointments,https://squareup.com/appointments,yes,OFFICIAL,https://developer.squareup.com/docs/mcp (Square MCP incl. bookings tools),1,https://github.com/cotlet-connect/square-appointments-mcp,2026-12-15
 salon/spa/fitness,Booksy,https://booksy.com,partner-only,COMMUNITY,none found,4,https://github.com/cotletdev/booksy-api-mcp-server,2026-12-15
 salon/spa/fitness,Acuity Scheduling,https://acuityscheduling.com,yes,COMMUNITY,none found,3,https://github.com/cotlet-connect/acuity-scheduling-mcp,2026-12-15
-salon/spa/fitness,Glofox,https://www.glofox.com,yes,NONE,none found,0,,2026-12-15
-salon/spa/fitness,Zen Planner,https://zenplanner.com,partner-only,NONE,none found,0,,2026-12-15
-salon/spa/fitness,Mariana Tek,https://www.marianatek.com,yes,NONE,none found,0,,2026-12-15
+salon/spa/fitness,Glofox,https://www.glofox.com,yes,NONE,none found,0,,2026-12-16
+salon/spa/fitness,Zen Planner,https://zenplanner.com,partner-only,NONE,none found,0,,2026-12-16
+salon/spa/fitness,Mariana Tek,https://www.marianatek.com,yes,NONE,none found,0,,2026-12-16
 salon/spa/fitness,Pike13,https://www.pike13.com,yes,COMMUNITY,none found,2,https://github.com/cotlet-connect/pike13-mcp,2026-12-15
-salon/spa/fitness,Boulevard,https://www.joinblvd.com,partner-only,NONE,none found,2,,2026-12-15
+salon/spa/fitness,Boulevard,https://www.joinblvd.com,partner-only,NONE,none found,2,,2026-12-16
 recruiting/ATS,Greenhouse,https://www.greenhouse.com,yes,OFFICIAL,https://www.greenhouse.com/de/newsroom/greenhouse-launches-mcp-giving-hiring-teams-a-governed-way-to-connect-ai-tools-to-greenhouse,140,https://github.com/alexmeckes/greenhouse-mcp,2026-12-15
-recruiting/ATS,Lever,https://www.lever.co,yes,NONE,none found (lever.co connector page says coming soon),132,,2026-12-15
+recruiting/ATS,Lever,https://www.lever.co,yes,COMMUNITY,none found (lever.co connector page says coming soon),2,https://github.com/stefanoamorelli/lever-mcp,2026-12-16
 recruiting/ATS,Ashby,https://www.ashbyhq.com,yes,OFFICIAL,https://docs.ashbyhq.com/mcp,122,https://github.com/thnico/mcp-ashby,2026-12-15
 recruiting/ATS,Workable,https://www.workable.com,yes,OFFICIAL,https://resources.workable.com/workable-mcp-server,31,https://github.com/aliendomain/workable,2026-12-15
 recruiting/ATS,JazzHR,https://www.jazzhr.com,yes,COMMUNITY,none found,1,https://github.com/johnisanerd/Apify-JazzHR-Jobs-API,2026-12-15
 recruiting/ATS,Bullhorn,https://www.bullhorn.com,yes,COMMUNITY,none found,11,https://github.com/mean-weasel/bullhorn,2026-12-15
 recruiting/ATS,Recruitee,https://recruitee.com,yes,COMMUNITY,none found,18,https://github.com/pepuscz/recruitee-mcp-server,2026-12-15
-recruiting/ATS,SmartRecruiters,https://www.smartrecruiters.com,yes,NONE,none found (dev docs say MCP not supported for Public API),26,,2026-12-15
+recruiting/ATS,SmartRecruiters,https://www.smartrecruiters.com,yes,NONE,none found (dev docs say MCP not supported for Public API),26,,2026-12-16
 recruiting/ATS,Breezy HR,https://breezy.hr,yes,OFFICIAL,https://help.breezy.hr/en/articles/16358783-breezy-mcp-server-connection,2,,2026-12-15
 recruiting/ATS,Teamtailor,https://www.teamtailor.com,yes,OFFICIAL,https://support.teamtailor.com/en/articles/15842409-connect-an-ai-assistant-to-teamtailor-using-mcp,6,https://github.com/crunchloop/mcp-teamtailor,2026-12-15
 nonprofit CRM,Bloomerang,https://bloomerang.com,yes,COMMUNITY,none found,3,https://github.com/cotlet-connect/bloomerang-mcp,2026-12-15
 nonprofit CRM,Blackbaud Raisers Edge NXT,https://www.blackbaud.com,yes,OFFICIAL,https://webfiles-sc1.blackbaud.com/files/support/helpfiles/mcp/content/bb-mcp-connector.html,0,,2026-12-15
-nonprofit CRM,Neon CRM,https://neonone.com,yes,NONE,none found,0,,2026-12-15
+nonprofit CRM,Neon CRM,https://neonone.com,yes,NONE,none found,0,,2026-12-16
 nonprofit CRM,Little Green Light,https://www.littlegreenlight.com,yes,COMMUNITY,none found,2,https://github.com/WillHeadlee/Little-Green-Light-MCP-Server,2026-12-15
 nonprofit CRM,DonorPerfect,https://www.donorperfect.com,yes,COMMUNITY,none found,1,https://github.com/cotlet-connect/donorperfect-mcp,2026-12-15
 nonprofit CRM,Givebutter,https://givebutter.com,yes,OFFICIAL,https://docs.givebutter.com/ai-connections/connect/overview,2,https://github.com/johnnylinsf/givebutter-mcp,2026-12-15
@@ -93,7 +93,7 @@ events/ticketing,Cvent,https://www.cvent.com,yes,OFFICIAL,https://www.cvent.com/
 events/ticketing,Tito,https://ti.to,yes,COMMUNITY,none found,4,https://github.com/baiyz0825/titok-crawl,2026-12-15
 events/ticketing,Ticket Tailor,https://www.tickettailor.com,yes,OFFICIAL,https://developers.tickettailor.com/docs/mcp,1,https://github.com/priorwave/ticket_tailor_mcp_server,2026-12-15
 events/ticketing,Humanitix,https://www.humanitix.com,yes,COMMUNITY,none found,2,https://github.com/cotlet-connect/humanitix-mcp,2026-12-15
-events/ticketing,Splash,https://splashthat.com,partner-only (unverified),NONE,none found,17,,2026-12-15
+events/ticketing,Splash,https://splashthat.com,partner-only (unverified),NONE,none found,17,,2026-12-16
 events/ticketing,Bizzabo,https://www.bizzabo.com,yes,COMMUNITY,none found,1,https://github.com/capitalthought/bizzabo-mcp,2026-12-15
 events/ticketing,Whova,https://whova.com,partner-only (unverified),COMMUNITY,none found,1,https://github.com/cotlet-connect/whova-mcp,2026-12-15
 events/ticketing,Universe,https://www.universe.com,partner-only (unverified),COMMUNITY,none found,193,https://github.com/SalesforceAIResearch/MCP-Universe,2026-12-15
@@ -104,13 +104,13 @@ e-commerce ops,EasyPost,https://www.easypost.com,yes,OFFICIAL,https://www.easypo
 e-commerce ops,Linnworks,https://www.linnworks.com,yes,COMMUNITY,none found,1,https://github.com/Warehousewill1/linnworks-mcp,2026-12-15
 e-commerce ops,Cin7,https://www.cin7.com,yes,COMMUNITY,none found,6,https://github.com/tzenderman/mcp-cin7-core,2026-12-15
 e-commerce ops,Katana,https://katanamrp.com,yes,OFFICIAL,https://katanamrp.com/mcp/,17,https://github.com/rk0neki/OpenKatana,2026-12-15
-e-commerce ops,Veeqo,https://www.veeqo.com,yes,NONE,none found,0,,2026-12-15
-e-commerce ops,Ordoro,https://www.ordoro.com,yes,NONE,none found,0,,2026-12-15
+e-commerce ops,Veeqo,https://www.veeqo.com,yes,NONE,none found,0,,2026-12-16
+e-commerce ops,Ordoro,https://www.ordoro.com,yes,NONE,none found,0,,2026-12-16
 e-commerce ops,Extensiv,https://www.extensiv.com,yes,COMMUNITY,none found,3,https://github.com/Njdonatelli/Extensiv-MCP-Server,2026-12-15
 construction,Procore,https://www.procore.com,yes,OFFICIAL,https://www.procore.com/blog/groundbreak-2026-putting-the-future-of-construction-to-work,13,https://github.com/TylerIlunga/procore-mcp-server,2026-12-15
 construction,Buildertrend,https://buildertrend.com,partner-only,COMMUNITY,none found,5,https://github.com/cotlet-connect/buildertrend-mcp,2026-12-15
 construction,JobTread,https://www.jobtread.com,yes,OFFICIAL,https://www.jobtread.com/blog/the-jobtread-ai-connector-what-it-is-and-how-it-works,4,https://github.com/carlosvino/jobtread-mcp-server,2026-12-15
-construction,Fieldwire,https://www.fieldwire.com,yes,NONE,none found,0,,2026-12-15
+construction,Fieldwire,https://www.fieldwire.com,yes,NONE,none found,0,,2026-12-16
 construction,Autodesk Construction Cloud,https://construction.autodesk.com,yes,OFFICIAL,https://github.com/autodesk-platform-services/aps-mcp-server-nodejs (also https://www.autodesk.com/solutions/autodesk-mcp-servers),6,https://github.com/yueyinglong-cmd/unofficial-autodesk-forma-remote-mcp-server,2026-12-15
 construction,Raken,https://www.rakenapp.com,yes,OFFICIAL,https://www.rakenapp.com/integrations/api-mcp,1,https://github.com/NoBanks/raken-mcp,2026-12-15
 construction,Contractor Foreman,https://contractorforeman.com,yes (unverified),COMMUNITY,none found,2,https://github.com/cotletdev/contractor-foreman-api-mcp-server,2026-12-15
@@ -126,40 +126,40 @@ accounting/billing,Expensify,https://www.expensify.com,yes,OFFICIAL,https://help
 accounting/billing,Chargebee,https://www.chargebee.com,yes,OFFICIAL,https://www.chargebee.com/docs/billing/2.0/ai-in-chargebee/chargebee-mcp,5,https://github.com/pipeworx-io/mcp-chargebee,2026-12-15
 accounting/billing,Melio,https://meliopayments.com,partner-only,OFFICIAL,https://claude.com/marketplace/connectors/melio (made by Melio; links Melio help center 'Using Melio in Claude'),1,https://github.com/SkyJavaDev/MeliorMCPublic,2026-12-15
 education/LMS,Canvas LMS,https://www.instructure.com/canvas,yes,COMMUNITY,none found,157,https://github.com/vishalsachdev/canvas-mcp,2026-12-15
-education/LMS,Blackboard,https://www.anthology.com,yes,NONE,none found,93,,2026-12-15
+education/LMS,Blackboard,https://www.anthology.com,yes,COMMUNITY,none found,4,https://github.com/alanwtom/blackboard-mcp,2026-12-16
 education/LMS,Moodle,https://moodle.org,yes,COMMUNITY,none found (only moodle.org community plugin webservice_mcp),328,https://github.com/Faixiang/Moodle-MCP,2026-12-15
 education/LMS,Google Classroom,https://classroom.google.com,yes,OFFICIAL,https://developers.google.com/workspace/classroom/guides/mcp/configure-mcp-server,54,,2026-12-15
 education/LMS,Schoology,https://www.schoology.com,yes,COMMUNITY,none found,12,https://github.com/riripatate/schoology-mcp,2026-12-15
-education/LMS,D2L Brightspace,https://www.d2l.com,yes,NONE,none found,16,,2026-12-15
+education/LMS,D2L Brightspace,https://www.d2l.com,yes,COMMUNITY,none found,5,https://github.com/RohanMuppa/brightspace-mcp-server,2026-12-16
 education/LMS,Thinkific,https://www.thinkific.com,yes,OFFICIAL,https://mcp.thinkific.com/docs/privacy,3,https://github.com/ackbarguppi-ai/thinkific-mcp,2026-12-15
 education/LMS,Teachable,https://teachable.com,yes,OFFICIAL,https://support.teachable.com/en/articles/12703527-teachable-mcp,302,,2026-12-15
 education/LMS,Kajabi,https://kajabi.com,partner-only (unverified),OFFICIAL,https://help.kajabi.com/articles/api-integrations/connect-kajabi-to-claude-or-chatgpt,3,https://github.com/nerraaiAssistantBot/kajabi-mcp,2026-12-15
-education/LMS,TalentLMS,https://www.talentlms.com,yes,NONE,none found,0,,2026-12-15
+education/LMS,TalentLMS,https://www.talentlms.com,yes,COMMUNITY,none found,1,https://github.com/mindstone/mcp-servers,2026-12-16
 church mgmt,Planning Center,https://www.planningcenter.com,yes,OFFICIAL,https://help.planningcenter.com/en/151880-connect-ai-tools-to-planning-center.html,25,,2026-12-15
 church mgmt,Pushpay,https://pushpay.com,yes,OFFICIAL,https://docs.pushpay.io/chms-v2/docs/mcp,0,,2026-12-15
 church mgmt,Breeze ChMS,https://www.breezechms.com,yes,COMMUNITY,none found,1,https://github.com/JoshTheDerf/breeze-chms-mcp-server,2026-12-15
 church mgmt,Church Community Builder,https://www.pushpay.com,yes,OFFICIAL,"https://docs.pushpay.io/chms-v2/docs/mcp (Pushpay ChMS v2; CCB is Pushpay's ChMS, mapping not fully confirmed)",0,,2026-12-15
-church mgmt,Subsplash,https://www.subsplash.com,partner-only,NONE,none found,0,,2026-12-15
-church mgmt,Tithe.ly,https://get.tithe.ly,partner-only,NONE,none found,0,,2026-12-15
+church mgmt,Subsplash,https://www.subsplash.com,partner-only,NONE,none found,0,,2026-12-16
+church mgmt,Tithe.ly,https://get.tithe.ly,partner-only,NONE,none found,0,,2026-12-16
 church mgmt,Rock RMS,https://www.rockrms.com,yes,OFFICIAL,https://community.rockrms.com/documentation/core-concepts/rock-fundamentals/ai/set-up-an-mcp-agent,2,https://github.com/mbtiongson1/rock-mcp-dashboards,2026-12-15
 church mgmt,Ministry Platform,https://www.thinkministry.com,yes,OFFICIAL,https://help.acst.com/en/ministryplatform/help-topics/integrations/mp-mcp-ai-for-ministryplatform,2,,2026-12-15
 restaurant/hospitality,Toast,https://pos.toasttab.com,partner-only,COMMUNITY,none found,47,https://github.com/BusyBee3333/toast-mcp-2026-complete,2026-12-15
 restaurant/hospitality,Square for Restaurants,https://squareup.com/us/en/restaurants,yes,OFFICIAL,https://developer.squareup.com/docs/mcp,0,,2026-12-15
 restaurant/hospitality,Lightspeed,https://www.lightspeedhq.com,yes,COMMUNITY,none found,34,https://github.com/rhel-lightspeed/linux-mcp-server,2026-12-15
 restaurant/hospitality,Clover,https://www.clover.com,yes,COMMUNITY,none found,19,https://github.com/fourleafai/clover-public,2026-12-15
-restaurant/hospitality,OpenTable,https://www.opentable.com,partner-only,NONE,none found,12,,2026-12-15
+restaurant/hospitality,OpenTable,https://www.opentable.com,partner-only,COMMUNITY,none found,3,https://github.com/chrischall/opentable-mcp,2026-12-16
 restaurant/hospitality,Resy,https://resy.com,partner-only,OFFICIAL,https://www.americanexpress.com/content/dam/amex/en-us/credit-cards/benefits/resy/resy_mcp_app_claude.pdf (Amex-owned; Resy MCP app for Claude; weaker evidence),17,,2026-12-15
-restaurant/hospitality,Tock,https://www.exploretock.com,no,COMMUNITY,none found,4,https://github.com/theopenconversationkit/tock-mcp-server,2026-12-15
+restaurant/hospitality,Tock,https://www.exploretock.com,no,COMMUNITY,none found,1,https://github.com/chrischall/tock-mcp,2026-12-16
 restaurant/hospitality,7shifts,https://www.7shifts.com,yes,COMMUNITY,none found,3,https://github.com/jannikco/7shifts-mcp,2026-12-15
-restaurant/hospitality,MarketMan,https://www.marketman.com,yes,NONE,none found,0,,2026-12-15
-restaurant/hospitality,SevenRooms,https://sevenrooms.com,partner-only,NONE,none found,3,,2026-12-15
+restaurant/hospitality,MarketMan,https://www.marketman.com,yes,NONE,none found,0,,2026-12-16
+restaurant/hospitality,SevenRooms,https://sevenrooms.com,partner-only,COMMUNITY,none found,1,https://github.com/cotlet-connect/sevenrooms-mcp,2026-12-16
 HR/payroll SMB,Gusto,https://gusto.com,yes,OFFICIAL,https://docs.gusto.com/app-integrations/docs/mcp,8,https://github.com/Savinda96/gusto-mcp,2026-12-15
-HR/payroll SMB,Rippling,https://www.rippling.com,yes,NONE,none found,25,,2026-12-15
+HR/payroll SMB,Rippling,https://www.rippling.com,yes,COMMUNITY,none found,4,https://github.com/bifrost-mcp/rippling-mcp,2026-12-16
 HR/payroll SMB,BambooHR,https://www.bamboohr.com,yes,OFFICIAL,https://documentation.bamboohr.com/docs/mcp-server,23,https://github.com/acalder-techpm/bamboohr-mcp,2026-12-15
-HR/payroll SMB,Paychex,https://www.paychex.com,yes,COMMUNITY,none found,4,https://github.com/ryanemitchell/paychex-mcp-server,2026-12-15
+HR/payroll SMB,Paychex,https://www.paychex.com,yes,COMMUNITY,none found,1,https://github.com/ryanemitchell/paychex-mcp-server,2026-12-16
 HR/payroll SMB,ADP Run,https://www.adp.com,partner-only,OFFICIAL,"https://learn.microsoft.com/en-us/connectors/adpmcp/ (publisher ADP, Inc.; ADP's MCP server via API Central; not RUN-specific confirmed)",0,,2026-12-15
 HR/payroll SMB,Justworks,https://www.justworks.com,yes,OFFICIAL,https://help.justworks.com/hc/en-us/articles/52048072257819,1,https://github.com/justworkshr/mcp-marketplace,2026-12-15
 HR/payroll SMB,Deel,https://www.deel.com,yes,OFFICIAL,https://developer.deel.com/mcp,10,https://github.com/deel-public/deel-public-mcp,2026-12-15
 HR/payroll SMB,Paylocity,https://www.paylocity.com,yes,OFFICIAL,https://developer.paylocity.com/integrations/docs/mcp-for-documentation (docs/discovery MCP only),6,https://github.com/mz462/mcpPaylocity,2026-12-15
 HR/payroll SMB,OnPay,https://onpay.com,partner-only (unverified),COMMUNITY,none found,1,https://github.com/fatomate/onpay-mcp,2026-12-15
-HR/payroll SMB,Homebase,https://www.joinhomebase.com,yes,COMMUNITY,none found,10,https://github.com/open201miles/homebase-mcp,2026-12-15
+HR/payroll SMB,Homebase,https://www.joinhomebase.com,yes,COMMUNITY,none found,1,https://github.com/cotlet-connect/homebase-mcp,2026-12-16
