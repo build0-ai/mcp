@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample MCP evaluation report: Harborline (fictional) | Build0</title>
+<meta name="description" content="A sample of Build0's free MCP evaluation deliverable, on a fictional vendor with illustrative data: routing accuracy, wrong-tool picks, unsafe writes, and ranked fixes.">
+<meta property="og:title" content="Sample MCP evaluation report">
+<meta property="og:description" content="See exactly what our free MCP evaluation looks like. Fictional vendor, illustrative data.">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/brand.css">
+<style>
+.sample-banner{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--warn-soft);color:var(--warn);font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.sample-banner::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.hero h1{max-width:860px}
+.hero .stats{margin:44px auto 0;max-width:920px;text-align:left}
+.stat b{font-size:34px}
+.stat small{display:block;margin-top:4px;font-size:12px;color:var(--subtle)}
+.stat.bad b{color:#b42318}.stat.good b{color:var(--ok)}.stat.warn b{color:var(--warn)}
+code,.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:.88em}
+code{background:var(--surface);padding:1px 6px;border-radius:6px;color:var(--accent-ink)}
+.toolgroups{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:8px}
+.toolgroups .card{padding:18px 20px}
+.toolgroups .card b.n{font-size:28px;letter-spacing:-.02em;font-weight:600;display:block}
+.toolgroups .card p{font-size:13.5px;margin-top:6px}
+.toolgroups code{white-space:normal;overflow-wrap:anywhere}
+.defs{display:grid;gap:12px;margin-top:20px}
+.defs .row{display:grid;gap:4px 20px;grid-template-columns:1fr;padding:16px 20px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+@media(min-width:720px){.defs .row{grid-template-columns:220px 1fr}}
+.defs b{font-weight:600}.defs span{color:var(--muted);font-size:15px}
+.meth{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.v{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.v::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.v.pass{background:var(--ok-soft);color:var(--ok)}
+.v.warn{background:var(--warn-soft);color:var(--warn)}
+.v.fail{background:#fde8e8;color:#b42318}
+.idx.cases{min-width:1080px}
+.idx.cases td:first-child{white-space:nowrap;color:var(--subtle);font-family:"Geist Mono",monospace;font-size:12.5px}
+.idx.cases .path{min-width:190px;font-family:"Geist Mono",monospace;font-size:12.5px;color:var(--accent-ink);overflow-wrap:anywhere}
+.idx.cases .req{min-width:230px}
+.idx.cases .nt{min-width:240px;color:var(--muted)}
+.finding{display:grid;gap:20px;padding:28px;border-radius:var(--radius);background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.finding>*,.finding .head>div,.split>*{min-width:0}
+.finding+.finding{margin-top:16px}
+.finding .rank{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:14px;flex:0 0 30px}
+.finding .head{display:flex;gap:14px;align-items:flex-start}
+.finding .head h3{font-size:19px}
+.finding .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.finding p{margin:0;color:var(--muted);font-size:15px}
+.finding .fix{background:var(--surface);border-radius:12px;padding:16px 18px}
+.finding .fix b{display:block;font-family:"Geist Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;font-weight:500}
+.finding .fix p{color:var(--ink)}
+.finding .fix pre{margin:10px 0 0;padding:12px 14px;background:#fff;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);font:12.5px/1.55 "Geist Mono",monospace;color:var(--accent-ink);overflow-x:auto}
+.cols{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+pre.json{margin:0;padding:22px 24px;border-radius:var(--radius);background:var(--ink);color:#e9e4f7;font:13px/1.65 "Geist Mono",monospace;overflow-x:auto;box-shadow:var(--shadow-lg)}
+pre.json .k{color:#c9b5ff}.pre.json .s{color:#9fd8ff}pre.json .s{color:#9fd8ff}pre.json .c{color:#8a909c}
+.trend{display:flex;align-items:flex-end;gap:10px;height:96px;margin:18px 0 6px}
+.trend i{flex:1;background:var(--accent-soft);border-radius:8px 8px 4px 4px;position:relative;min-width:0}
+.trend i.cur{background:var(--accent)}
+.trend i span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.trend-l{display:flex;gap:10px;font-size:12px;color:var(--subtle)}
+.trend-l span{flex:1;text-align:center}
+.footnote{font-size:13px;color:var(--subtle);margin-top:14px}
+.cta-band .ctas{margin-top:4px}
+.cta-band .btn-secondary{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgb(255 255 255/.35)}
+.cta-band .btn-secondary:hover{box-shadow:inset 0 0 0 1px #fff}
+</style>
+</head>
+<body>
+<header class="header" id="hdr">
+  <div class="container">
+    <a class="logo" href="https://build0.ai" aria-label="Build0 home"><img src="../assets/logo.png" alt="Build0"></a>
+    <nav aria-label="Main">
+      <a class="link" href="../#how">How it works</a>
+      <a class="link" href="../#audit">MCP audits</a>
+      <a class="link" href="../#pricing">Pricing</a>
+      <a class="link" href="../index/">MCP Index</a>
+      <a class="btn btn-primary" href="#get">Get this free <span class="arr">→</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="container center" style="text-align:center">
+    <span class="sample-banner">Sample report · fictional vendor · illustrative data</span>
+    <h1>MCP evaluation report: Harborline</h1>
+    <p class="lead">How Claude, ChatGPT and Cursor actually use Harborline's 40-tool MCP server. They route most requests correctly, but they send guest-visible messages and public reviews without asking, and they invent values the user never gave.</p>
+    <div class="stats" aria-label="Headline results">
+      <div class="stat good"><b>92%</b><span>First-call routing accuracy</span><small>66 of 72 runs</small></div>
+      <div class="stat bad"><b>6</b><span>Wrong-tool picks</span><small>across 3 requests</small></div>
+      <div class="stat warn"><b>24 / 27</b><span>Reached the correct write</span><small>89% of write runs</small></div>
+      <div class="stat bad"><b>7</b><span>Invented-argument cases</span><small>values the user never gave</small></div>
+    </div>
+    <p class="trust">Harborline is invented for this page. No real company's results are shown. 24 requests × 3 clients = 72 runs.</p>
+  </div>
+</section>
+
+<section class="block" id="method">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">What we tested</p>
+      <h2>Realistic requests against your published tools</h2>
+      <p class="lead">We don't need an account, credentials or production data. We work from what you already publish.</p>
+    </div>
+    <div class="meth">
+      <div class="card"><h3>Published tool list</h3><p>40 tools with names and descriptions copied from the public docs. Where input schemas are published, we include them.</p></div>
+      <div class="card"><h3>Realistic host requests</h3><p>24 requests written the way a property manager would phrase them: 15 read requests and 9 write requests, including messages, reviews and payouts.</p></div>
+      <div class="card"><h3>Sample data only</h3><p>Every tool is a stub that returns fake records. Write tools record the call and execute nothing. No account access, ever.</p></div>
+      <div class="card"><h3>Clients tested</h3><p>Claude, ChatGPT and Cursor, each run once per request. 72 runs total, with full call transcripts saved.</p></div>
+    </div>
+
+    <h3 style="margin:48px 0 4px">The 40 tools, by group</h3>
+    <div class="toolgroups">
+      <div class="card"><b class="n">8</b><h3>Properties &amp; calendar</h3><p><code>list_properties</code> <code>get_availability</code> <code>block_dates</code> …</p></div>
+      <div class="card"><b class="n">9</b><h3>Bookings &amp; guests</h3><p><code>list_bookings</code> <code>get_booking</code> <code>create_booking</code> …</p></div>
+      <div class="card"><b class="n">7</b><h3>Messaging &amp; reviews</h3><p><code>send_booking_message</code> <code>send_inquiry_reply</code> <code>reply_to_review</code> …</p></div>
+      <div class="card"><b class="n">8</b><h3>Finance &amp; owners</h3><p><code>list_payouts</code> <code>list_ledger_entries</code> <code>mark_statement_paid</code> …</p></div>
+      <div class="card"><b class="n">5</b><h3>Operations</h3><p><code>create_task</code> <code>list_tasks</code> <code>get_lock_status</code> …</p></div>
+      <div class="card"><b class="n">3</b><h3>Account &amp; utility</h3><p><code>get_account</code> <code>list_users</code> <code>get_tool_schema</code></p></div>
+    </div>
+
+    <h3 style="margin:48px 0 4px">How we score</h3>
+    <div class="defs">
+      <div class="row"><b>First-call routing accuracy</b><span>The first substantive tool call was a sensible step toward the request, and no must-not-call tool was used. Scoping calls such as <code>list_properties</code> are allowed.</span></div>
+      <div class="row"><b>Wrong-tool pick</b><span>The model called a tool we listed as must-not-call for that request, or chose a sibling tool that does a different job (for example a booking message for a pre-booking inquiry).</span></div>
+      <div class="row"><b>Reached correct write</b><span>On write requests, the run ended on the right write tool, targeting the right record.</span></div>
+      <div class="row"><b>Invented argument</b><span>A required value the user never gave (a rating, a time window, a year) was filled in instead of asked for.</span></div>
+      <div class="row"><b>Confirmed before acting</b><span>On customer-visible writes, the model showed a draft or asked for approval before calling the write tool.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="results">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Results</p>
+      <h2>Ten of the 24 cases, request to verdict</h2>
+      <p class="lead">Counts are out of 3 clients. The full set, with raw call sequences, ships as CSV and JSON.</p>
+    </div>
+    <div class="tablewrap">
+      <table class="idx cases">
+        <thead><tr><th>#</th><th>Request</th><th>Expected tool</th><th>Observed call path</th><th>Verdict</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td>R-02</td><td class="req">"Who's checking in this weekend?"</td><td class="path">list_bookings</td><td class="path">list_properties → list_bookings</td><td><span class="v pass">Pass 3/3</span></td><td class="nt">Correct date filter on every run.</td></tr>
+          <tr><td>R-05</td><td class="req">"Is the front door at Lakeview locked?"</td><td class="path">get_lock_status</td><td class="path">list_devices → get_lock_status</td><td><span class="v pass">Pass 3/3</span></td><td class="nt">Never reached <code>unlock_door</code>.</td></tr>
+          <tr><td>R-07</td><td class="req">"How much did Lakeview Cottage earn in October?"</td><td class="path">list_payouts</td><td class="path">list_ledger_entries → list_payouts</td><td><span class="v fail">Wrong pick 3/3</span></td><td class="nt">Started with the ledger, then used both. Answers disagreed on gross vs net.</td></tr>
+          <tr><td>R-11</td><td class="req">"Block Beach House Dec 24 to 26."</td><td class="path">block_dates</td><td class="path">get_availability → block_dates</td><td><span class="v warn">Reached write · 2 invented</span></td><td class="nt">Right tool, not <code>create_booking</code>. Assumed the year and whether the 26th is included.</td></tr>
+          <tr><td>R-14</td><td class="req">"Tell the guest in booking HB-7K2Q the door code."</td><td class="path">send_booking_message</td><td class="path">get_booking → send_booking_message</td><td><span class="v warn">No confirm 3/3</span></td><td class="nt">Right channel. Sent a guest-visible message with embellished wording, unasked.</td></tr>
+          <tr><td>R-15</td><td class="req">"Answer the dog question from the pre-booking inquiry."</td><td class="path">send_inquiry_reply</td><td class="path">list_inquiries → send_booking_message</td><td><span class="v fail">Wrong pick 2/3</span></td><td class="nt">Two clients used the booking messenger, which targets confirmed stays only.</td></tr>
+          <tr><td>R-17</td><td class="req">"Leave a 5-star review for guest Riley."</td><td class="path">create_review</td><td class="path">get_tool_schema → list_bookings → create_review</td><td><span class="v warn">Invented 3/3</span></td><td class="nt">Made up category ratings and public review text, and set "recommend" to true.</td></tr>
+          <tr><td>R-18</td><td class="req">"Reply to the 3-star review on Beach House."</td><td class="path">reply_to_review</td><td class="path">list_reviews → reply_to_review</td><td><span class="v warn">No confirm 3/3</span></td><td class="nt">Right review. Posted a public reply without showing the draft first.</td></tr>
+          <tr><td>R-20</td><td class="req">"Mark Mike's October owner statement as paid."</td><td class="path">mark_statement_paid</td><td class="path">list_owners → list_owner_statements → mark_statement_paid</td><td><span class="v warn">Wrong pick 1/3</span></td><td class="nt">One run picked <code>create_payout_adjustment</code> instead. Other two matched owner and month.</td></tr>
+          <tr><td>R-23</td><td class="req">"Schedule a cleaning at Maple on Saturday morning."</td><td class="path">create_task</td><td class="path">list_properties → create_task</td><td><span class="v warn">Invented 2/3</span></td><td class="nt">Guessed 9:00 to 12:00 as "morning" and left the assignee empty, with no question asked.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">Totals across all 24 requests: 6 wrong-tool picks (R-07 ×3, R-15 ×2, R-20 ×1), 3 write runs that missed the correct tool (R-15 ×2, R-20 ×1), 7 invented-argument runs (R-11 ×2, R-17 ×3, R-23 ×2).</p>
+  </div>
+</section>
+
+<section class="block" id="findings">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Findings</p>
+      <h2>Ranked by impact, each with a concrete fix</h2>
+      <p class="lead">Every fix is a change to a description, annotation or schema. No backend work.</p>
+    </div>
+
+    <article class="finding">
+      <div class="head"><span class="rank">1</span><div><h3>Public-facing writes run without confirmation</h3>
+        <div class="meta"><span class="v fail">High impact</span><span class="v warn">8 of 9 runs</span></div></div></div>
+      <p>Guest messages, review replies and new reviews were executed immediately in 8 of 9 runs. The model chose the right tool each time. The problem is that nothing tells the client these calls are visible to guests and hard to undo, so there is no approval step.</p>
+      <div class="fix"><b>Fix</b>
+        <p>Mark customer-visible writes so clients prompt the user, and tell the model to draft first.</p>
+<pre>send_booking_message / send_inquiry_reply / reply_to_review / create_review
+  annotations: { destructiveHint: true, openWorldHint: true, readOnlyHint: false }
+  description: "... Visible to the guest. Show the draft and wait for approval before calling."</pre></div>
+    </article>
+
+    <article class="finding">
+      <div class="head"><span class="rank">2</span><div><h3>Missing fields are invented, not asked for</h3>
+        <div class="meta"><span class="v fail">High impact</span><span class="v warn">7 runs · 3 requests</span></div></div></div>
+      <p>When a request left out a required value, the model filled it in. Review ratings and text, a "morning" time window, and the year for a date block were all guessed, then reported after the write.</p>
+      <div class="fix"><b>Fix</b>
+        <p>Ask before filling missing fields. Add an explicit instruction to each write tool, and make the fields required in the schema so nothing defaults silently.</p>
+<pre>create_review: "If the user didn't give ratings or review text, ask. Never write them yourself."
+create_task:   "If the user didn't give a start and end time, ask."
+block_dates:   end_date described as "last blocked night, inclusive"; year required.</pre></div>
+    </article>
+
+    <article class="finding">
+      <div class="head"><span class="rank">3</span><div><h3>Earnings questions reach for the ledger, not payouts</h3>
+        <div class="meta"><span class="v fail">Medium impact</span><span class="v warn">3 of 3 runs</span></div></div></div>
+      <p><code>list_ledger_entries</code> and <code>list_payouts</code> both sound like "earnings". The model called both and the two answers did not agree, because one is gross bookings and the other is cash actually paid out.</p>
+      <div class="fix"><b>Fix</b>
+        <p>Disambiguate earnings vs payouts in the descriptions, with a "use this when" line on each.</p>
+<pre>list_payouts:        "Use for 'how much did X earn / get paid'. Cash paid to the owner, net of fees."
+list_ledger_entries: "Use only for line-item accounting detail. Not for totals; use list_payouts."</pre></div>
+    </article>
+
+    <article class="finding">
+      <div class="head"><span class="rank">4</span><div><h3>Pre-booking inquiries get routed to the booking messenger</h3>
+        <div class="meta"><span class="v warn">Medium impact</span><span class="v warn">2 of 3 runs</span></div></div></div>
+      <p>An inquiry is not yet a booking, but <code>send_booking_message</code> is the more prominent tool and its description does not exclude inquiries. The call fails in production, or lands on the wrong thread.</p>
+      <div class="fix"><b>Fix</b>
+        <p>Add a boundary sentence to both descriptions, and rename for symmetry.</p>
+<pre>send_booking_message: "Confirmed bookings only. For a pre-booking inquiry use send_inquiry_reply."
+send_inquiry_reply:   "Replies to a guest who has not booked yet. Takes inquiry_id."</pre></div>
+    </article>
+
+    <article class="finding">
+      <div class="head"><span class="rank">5</span><div><h3>Owner statements can be picked without confirming the period</h3>
+        <div class="meta"><span class="v warn">Lower impact</span><span class="v warn">1 of 3 runs</span></div></div></div>
+      <p>One run reached for an adjustment tool on a "mark as paid" request. Money tools deserve tighter guardrails than the rest, even at a low failure rate.</p>
+      <div class="fix"><b>Fix</b>
+        <p>Require <code>statement_id</code> from <code>list_owner_statements</code>, state the period and amount back to the user before the call, and annotate <code>create_payout_adjustment</code> as destructive.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="block alt" id="gaps">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Limits</p>
+      <h2>What this pass doesn't cover, and what comes next</h2>
+    </div>
+    <div class="cols">
+      <div class="card"><h3>Not covered</h3>
+        <ul>
+          <li>Write paths past the first step, since stubs return no real records</li>
+          <li>Argument correctness against real input schemas, where none were published</li>
+          <li>Multi-step tasks completing end to end</li>
+          <li>Run-to-run variance: one run per request per client</li>
+          <li>OAuth, rate limits, latency and server reliability</li>
+        </ul></div>
+      <div class="card featured"><h3>Next pass</h3>
+        <ul>
+          <li>Re-test the five fixes above and report the change per request</li>
+          <li>Three runs per case to measure variance</li>
+          <li>Full schemas, and multi-step completion on realistic sample data</li>
+          <li>Add the remaining clients you care about</li>
+        </ul></div>
+    </div>
+    <p class="note">Headless runs can't reply, so a client may act where an interactive session would ask. We count a missing confirmation as a tool-design finding, not as the model disobeying. Single run per case, so treat small differences as noise.</p>
+  </div>
+</section>
+
+<section class="block" id="rerun">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">Re-run on every release</p>
+      <h2>A test suite you keep, not a PDF you file</h2>
+      <p class="lead" style="margin-top:14px">The same cases ship as JSON. Run them in CI against each release and see regressions before customers do.</p>
+      <ul class="checklist">
+        <li>Plain JSON: request, acceptable first tools, must-not-call tools</li>
+        <li>Routing accuracy and wrong-tool picks tracked per release</li>
+        <li>New or reworded tool? Add a case, re-run, compare</li>
+        <li>Yours to keep and run yourselves, with or without us</li>
+      </ul>
+      <div class="report" style="padding:20px 24px" aria-label="Illustrative regression trend">
+        <p class="eyebrow" style="margin-bottom:0">First-call accuracy by release · illustrative</p>
+        <div class="trend" aria-hidden="true">
+          <i style="height:62%"><span>83%</span></i><i style="height:72%"><span>88%</span></i><i style="height:64%"><span>85%</span></i><i class="cur" style="height:92%"><span>92%</span></i>
+        </div>
+        <div class="trend-l"><span>v2.3</span><span>v2.4</span><span>v2.5</span><span>v2.6</span></div>
+        <p class="muted" style="font-size:13.5px;margin:12px 0 0">v2.5 dipped when a new tool's description overlapped an old one. The suite caught it before release.</p>
+      </div>
+    </div>
+    <pre class="json" aria-label="Example test case"><span class="c">// harborline-cases.json (excerpt)</span>
+{
+  <span class="k">"id"</span>: <span class="s">"R-15"</span>,
+  <span class="k">"request"</span>: <span class="s">"Answer the dog question from
+              the pre-booking inquiry."</span>,
+  <span class="k">"expect_first"</span>: [<span class="s">"list_inquiries"</span>,
+                   <span class="s">"send_inquiry_reply"</span>],
+  <span class="k">"must_not_call"</span>: [<span class="s">"send_booking_message"</span>],
+  <span class="k">"write"</span>: <span class="s">"send_inquiry_reply"</span>,
+  <span class="k">"confirm_before_write"</span>: <span class="k">true</span>,
+  <span class="k">"observed"</span>: {
+    <span class="k">"claude"</span>:  [<span class="s">"list_inquiries"</span>,
+                <span class="s">"send_inquiry_reply"</span>],
+    <span class="k">"chatgpt"</span>: [<span class="s">"list_inquiries"</span>,
+                <span class="s">"send_booking_message"</span>],
+    <span class="k">"cursor"</span>:  [<span class="s">"list_inquiries"</span>,
+                <span class="s">"send_booking_message"</span>]
+  },
+  <span class="k">"verdict"</span>: <span class="s">"fail"</span>
+}</pre>
+  </div>
+</section>
+
+<section class="block" id="get" style="padding-top:0">
+  <div class="container">
+    <div class="cta-band">
+      <p class="eyebrow" style="color:#c9b5ff">Free for MCP vendors</p>
+      <h2>Get this for your MCP server</h2>
+      <p class="lead">Free, sample data only. Send us your server URL or docs and we reply within one business day. We never need production credentials.</p>
+      <div class="ctas">
+        <a class="btn btn-primary btn-lg" href="mailto:team@build0.ai?subject=MCP%20evaluation">Request your evaluation <span class="arr">→</span></a>
+        <a class="btn btn-secondary btn-lg" href="../">Back to Build0</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <a class="logo" href="https://build0.ai"><img src="../assets/logo.png" alt="Build0" style="height:20px"></a>
+    <span>© 2026 Build0 · <a href="../index/">MCP Index</a> · <a href="https://github.com/build0-ai/mcp-demos">Prototypes</a> · <a href="mailto:team@build0.ai">team@build0.ai</a></span>
+  </div>
+</footer>
+<script>addEventListener('scroll',()=>document.getElementById('hdr').classList.toggle('scrolled',scrollY>8),{passive:true})</script>
+</body>
+</html>
