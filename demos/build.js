@@ -297,8 +297,15 @@ ${d.tools.map((t) => `      <div class="card tool"><code class="tname">${esc(t.n
     <div class="section-head">
       <p class="eyebrow">Setup${d.tryTime ? ' · ' + esc(d.tryTime) : ''}</p>
       <h2>Try it in 2 minutes</h2>
-      <p class="lead">You need Claude Desktop and Node.js. Nothing goes through Build0's servers.</p>
+      <p class="lead">Fastest in claude.ai or ChatGPT (web and mobile). Or run it locally in Claude Desktop.</p>
     </div>
+    <div class="card" style="margin-bottom:28px;box-shadow:inset 0 0 0 2px var(--accent),var(--shadow)">
+      <h3>Add to Claude or ChatGPT <span class="badge-top">Hosted</span></h3>
+      <p>In claude.ai: <b>Settings → Connectors → Add custom connector</b>, paste this URL, click <b>Connect</b>, then sign in with your ${esc(d.product)} API key.</p>
+      <div class="codebox"><div class="codebar"><span>Connector URL</span><button class="copy" type="button" data-copy="https://build0-mcp-gateway.vercel.app/mcp/${esc(d.name)}">Copy</button></div><pre><code>https://build0-mcp-gateway.vercel.app/mcp/${esc(d.name)}</code></pre></div>
+      <p style="font-size:14px">ChatGPT: Settings → Apps &amp; Connectors → Advanced → Developer mode → Create, with the same URL. Your key is encrypted into your session token and only ever sent to ${esc(d.product)}'s own API; Build0 stores nothing.</p>
+    </div>
+    <h3 style="margin:8px 0 14px">Or run it locally (Claude Desktop + Node.js)</h3>
     <div class="steplist">
 ${renderTry(d)}    </div>
   </div>
@@ -335,7 +342,7 @@ ${renderTry(d)}    </div>
   const note = `Unofficial prototype built by Build0 on ${esc(P)}'s public API. Not affiliated with ${esc(P)}. Runs locally with your own key.`;
   const script = `<script>
 document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
-  var el=document.getElementById(b.dataset.target);var txt=el.innerText;
+  var txt=b.dataset.copy||document.getElementById(b.dataset.target).innerText;
   var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)};
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}else fallback();
   function fallback(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done()}catch(e){}s.removeAllRanges()}
