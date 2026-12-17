@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/brand.css">
+<style>.idx td a.try{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:500;color:var(--accent);background:var(--accent-soft);white-space:nowrap}.idx td a.try:hover{color:#fff;background:var(--accent)}</style>
 </head>
 <body>
 <header class="header" id="hdr">
@@ -68,6 +69,7 @@ function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LABEL={OFFICIAL:'Official',COMMUNITY:'Community only',NONE:'None'};
 const ACR=new Set(['saas','smb','hr','ats','crm','lms','pms','erp','pos']);const prettyCat=c=>String(c||'').split('/').map(w=>w.trim()).filter(Boolean).map(w=>w.split(' ').map(t=>ACR.has(t.toLowerCase())?t.toUpperCase():(t.toLowerCase()==='mgmt'?'management':t)).join(' ').replace(/^./,x=>x.toUpperCase())).join(' & ');
+const DEMO={workiz:'workiz',fieldpulse:'fieldpulse',hostaway:'hostaway',lodgify:'lodgify',smoobu:'smoobu',practicepanther:'practicepanther',smokeball:'smokeball',lawmatics:'lawmatics',cliniko:'cliniko',jazzhr:'jazzhr',bloomerang:'bloomerang','neon crm':'neoncrm',tito:'tito',ordoro:'ordoro','breeze chms':'breeze'};
 let data=[];
 fetch('data.csv').then(r=>r.text()).then(t=>{const [h,...rs]=parseCSV(t.trim());data=rs.filter(r=>r.length>=h.length-1).map(r=>Object.fromEntries(h.map((k,i)=>[k.trim(),(r[i]||'').trim()])));
  data.forEach(d=>d.mcp_status=(d.mcp_status||'').toUpperCase());
@@ -79,7 +81,7 @@ fetch('data.csv').then(r=>r.text()).then(t=>{const [h,...rs]=parseCSV(t.trim());
 function render(){const q=document.getElementById('q').value.toLowerCase(),c=document.getElementById('cat').value,s=document.getElementById('st').value;
  const rows=data.filter(d=>(!q||d.product.toLowerCase().includes(q))&&(!c||d.category==c)&&(!s||d.mcp_status==s)).sort((a,b)=>a.category.localeCompare(b.category)||a.product.localeCompare(b.product));
  document.getElementById('rows').innerHTML=rows.map(d=>{const ev=d.mcp_status=='COMMUNITY'?(d.top_community_repo&&d.top_community_repo.startsWith('http')?`<a href="${esc(d.top_community_repo)}" rel="nofollow">${esc(d.community_repo_count)} GitHub project(s)</a>`:esc(d.community_repo_count)+' GitHub project(s)'):(d.evidence_url&&d.evidence_url.startsWith('http')?`<a href="${esc(d.evidence_url)}" rel="nofollow">Vendor source</a>`:'<span class="muted">—</span>');
-  return `<tr><td>${d.url&&d.url.startsWith('http')?`<a href="${esc(d.url)}" rel="nofollow">${esc(d.product)}</a>`:esc(d.product)}</td><td class="muted">${esc(prettyCat(d.category))}</td><td><span class="st ${esc(d.mcp_status)}">${LABEL[d.mcp_status]||esc(d.mcp_status)}</span></td><td class="src">${ev}</td></tr>`}).join('')||'<tr><td colspan="4" class="muted">No matches.</td></tr>'}
+  return `<tr><td>${d.url&&d.url.startsWith('http')?`<a href="${esc(d.url)}" rel="nofollow">${esc(d.product)}</a>`:esc(d.product)}${DEMO[d.product.toLowerCase()]?` <a class="try" href="../demos/${DEMO[d.product.toLowerCase()]}/" title="Unofficial Build0 prototype you can add to Claude or ChatGPT">Try in Claude</a>`:""}</td><td class="muted">${esc(prettyCat(d.category))}</td><td><span class="st ${esc(d.mcp_status)}">${LABEL[d.mcp_status]||esc(d.mcp_status)}</span></td><td class="src">${ev}</td></tr>`}).join('')||'<tr><td colspan="4" class="muted">No matches.</td></tr>'}
 ['q','cat','st'].forEach(id=>document.getElementById(id).addEventListener('input',render));
 </script>
 </body>
