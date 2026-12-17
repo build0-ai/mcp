@@ -243,7 +243,7 @@ function demoPage(d) {
       <a class="btn btn-primary btn-lg" href="#try">Try it in 2 minutes <span class="arr">→</span></a>
       <a class="btn btn-secondary btn-lg" href="${root}#start">Get the official version <span class="arr">→</span></a>
     </div>
-    <p class="trust">${d.tools.length} tools · ${readCount ? readCount + ' read-only' : ''}${readCount && asks ? ' · ' : ''}${asks ? asks + ' ask before changing' : ''} · Runs locally with your own key</p>
+    <p class="trust">${d.tools.length} tools · ${readCount ? readCount + ' read-only' : ''}${readCount && asks ? ' · ' : ''}${asks ? asks + ' ask before changing' : ''} · Hosted or local, with your own key</p>
     <div class="window" aria-label="Example: asking ${esc(P)} a question from Claude">
       <div class="window-inner">
         <div class="window-bar"><span class="dots"><i></i><i></i><i></i></span>Claude · connected to <strong style="color:var(--ink);font-weight:500">&nbsp;${esc(P)}</strong></div>
@@ -339,7 +339,7 @@ ${renderTry(d)}    </div>
   </div>
 </section>`;
 
-  const note = `Unofficial prototype built by Build0 on ${esc(P)}'s public API. Not affiliated with ${esc(P)}. Runs locally with your own key.`;
+  const note = `Unofficial prototype built by Build0 on ${esc(P)}'s public API. Not affiliated with ${esc(P)}. Uses your own key; Build0 stores nothing.`;
   const script = `<script>
 document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
   var txt=b.dataset.copy||document.getElementById(b.dataset.target).innerText;
@@ -349,7 +349,7 @@ document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click
 })});
 </script>`;
 
-  return head(title, `${P} inside Claude and ChatGPT: a free, unofficial MCP prototype with ${d.tools.length} tools. Runs locally with your own key.`, root) +
+  return head(title, `${P} inside Claude and ChatGPT: a free, unofficial MCP prototype with ${d.tools.length} tools. Add it to Claude or ChatGPT with your own key.`, root) +
     `\n<body>\n${header(root)}\n<main>\n${body}\n</main>\n${footer(root, note)}\n${script}\n</body>\n</html>\n`;
 }
 
@@ -367,7 +367,7 @@ function galleryPage(demos) {
   <div class="container" style="text-align:center">
     <p class="eyebrow">Prototypes · Unofficial</p>
     <h1>SaaS products inside Claude &amp; ChatGPT</h1>
-    <p class="lead">${demos.length} working prototype MCP servers built by Build0 on public APIs. Each runs locally with your own key. Try one in two minutes.</p>
+    <p class="lead">${demos.length} working prototype MCP servers built by Build0 on public APIs. Add one to Claude or ChatGPT by pasting a URL, with your own key. Try one in two minutes.</p>
     <div class="ctas">
       <a class="btn btn-primary btn-lg" href="#all">Browse prototypes <span class="arr">→</span></a>
       <a class="btn btn-secondary btn-lg" href="${root}#start">Get one for your product <span class="arr">→</span></a>
@@ -397,7 +397,7 @@ var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll
 q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),n=0;cards.forEach(function(c){var m=!v||c.dataset.q.indexOf(v)>-1;c.style.display=m?'':'none';if(m)n++});empty.hidden=n>0});
 </script>`;
   return head('Prototype MCP servers: SaaS inside Claude & ChatGPT | Build0', `${demos.length} free, unofficial prototype MCP servers for SaaS products, built by Build0 on public APIs.`, root) +
-    `\n<body>\n${header(root)}\n<main>\n${body}\n</main>\n${footer(root, 'Unofficial prototypes built by Build0 on each product\'s public API. Not affiliated with the products shown. Run locally with your own key.')}\n${script}\n</body>\n</html>\n`;
+    `\n<body>\n${header(root)}\n<main>\n${body}\n</main>\n${footer(root, 'Unofficial prototypes built by Build0 on each product\'s public API. Not affiliated with the products shown. Your key is never stored by Build0. <a href="https://build0-mcp-gateway.vercel.app/privacy">Privacy &amp; terms</a>')}\n${script}\n</body>\n</html>\n`;
 }
 
 const CSS = `/* Demo-page additions on top of assets/brand.css */
